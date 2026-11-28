@@ -251,6 +251,14 @@ section h2 {
     /*margin-top: 30px;*/
 }
 
+.members-group-title {
+    grid-column: 1 / -1;
+    text-align: left;
+    color: var(--secondary-color);
+    font-size: 1.4em;
+    margin: 10px 0 0;
+}
+
 .member-card {
     background-color: var(--primary-color);
     padding: 20px;
@@ -342,6 +350,10 @@ section h2 {
     display: none; /* Oculto por defecto */
 }
 
+.programa-detail.is-open {
+    display: block;
+}
+
 .programa-detail ul {
     list-style: none;
     padding: 0;
@@ -354,6 +366,10 @@ section h2 {
     font-size: 0.95em;
     color: #bdbdbd;
     border-top: 1px solid var(--light-gray);
+}
+
+.obra-titulo {
+    color: var(--accent-color);
 }
 
 
