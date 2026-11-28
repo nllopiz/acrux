@@ -16,7 +16,7 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 
 - Rama activa: `main`
 - Último commit antes de la Fase 1: `c530653` — "correccion ruta imagen"
-- **Fase 1 aplicada (28/11/2026):** tipografía corregida, footer con año dinámico, imágenes vacías eliminadas, formulario unificado, datos de integrantes corregidos y `flyers/flyers/index.html` reparado con su `style.css`. Los cambios se commitearon juntos (ver §10).
+- **Fase 1 aplicada (28/11/2026):** tipografía corregida, footer con año dinámico, imágenes vacías eliminadas, formulario unificado, datos de integrantes corregidos y `flyers/flyers/index.html` reparado con su `style.css`. Los cambios se commitearon en `690c97b` (ver §10).
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
 - No hay `.gitignore` en el proyecto.
 - No hay `netlify.toml` ni scripts de build: el deploy es estático.
@@ -215,7 +215,7 @@ Diferencias entre variantes:
 
 ## 10. Historial reciente
 
-**Fase 1 aplicada el 28/11/2026** (commit posterior a esta revisión).
+**Fase 1 aplicada el 28/11/2026** — commit `690c97b` ("fase 1: correcciones de datos, formulario y estilos").
 
 ```
 c530653 correccion ruta imagen
