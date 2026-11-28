@@ -169,7 +169,7 @@ nav ul li a:hover::after {
 
 /* Hero Section */
 .hero {
-    background: url(images/Estrella1.png) no-repeat center center/cover; /* Reemplaza con tu imagen de fondo */
+    background: url(images/Estrella1.jpg) no-repeat center center/cover;
     color: white;
     text-align: center;
     padding: 20px 40px 40px;

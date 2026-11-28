@@ -91,7 +91,7 @@
             item.innerHTML = `
                 ${concierto.titulo ? `<h3>${concierto.titulo}</h3>` : ''}
                 ${concierto.descripcion ? `<h4>${concierto.descripcion}</h4>` : ''}
-                <p><img class="concierto-img" width="260" src="${concierto.img}" alt="Póster del concierto"></p>
+                <p><img class="concierto-img" width="260" height="462" loading="lazy" decoding="async" src="${concierto.img}" alt="Póster del concierto"></p>
                 ${renderDatosConcierto(concierto)}
                 <button class="btn btn-programa" type="button" aria-expanded="false" aria-controls="programa-${concierto.id}">Ver Programa</button>
                 <div class="programa-detail" id="programa-${concierto.id}">
@@ -121,7 +121,7 @@
 
         slide.innerHTML = galeria.map((src, indice) => `
             <img src="${src}" alt="Foto ${indice + 1} del Ensamble Vocal Acrux"
-                ${indice === 0 ? '' : 'loading="lazy"'} decoding="async">
+                ${indice === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
         `).join('');
     }
 
