@@ -15,8 +15,9 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 ## 2. Estado actual del repositorio
 
 - Rama activa: `main`
-- Último commit antes de la Fase 1: `c530653` — "correccion ruta imagen"
-- **Fase 1 aplicada (28/11/2026):** tipografía corregida, footer con año dinámico, imágenes vacías eliminadas, formulario unificado, datos de integrantes corregidos y `flyers/flyers/index.html` reparado con su `style.css`. Los cambios se commitearon en `690c97b` (ver §10).
+- **Fase 1 aplicada (28/11/2026):** tipografía corregida, footer con año dinámico, imágenes vacías eliminadas, formulario unificado, datos de integrantes corregidos y `flyers/flyers/index.html` reparado. Commit `690c97b`.
+- **Fase 2 aplicada (28/11/2026):** datos separados en `js/data.js`, lógica en `js/app.js`, galería e integrantes generados dinámicamente, carrusel mejorado y `script.js` eliminado. Commit `9cea569`.
+- Verificado con Chrome headless: 24 slides, 36 integrantes, 4 grupos por cuerda y toggle del programa funcionando.
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
 - No hay `.gitignore` en el proyecto.
 - No hay `netlify.toml` ni scripts de build: el deploy es estático.
@@ -27,8 +28,10 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 Web Acrux/
 ├── index.html                  # Página principal
 ├── style.css                   # Estilos del sitio principal
-├── script.js                   # Datos y lógica (concierto, carrusel, integrantes)
 ├── MEMORY.md                   # Este documento
+├── js/
+│   ├── data.js                 # Datos editables (conciertos, integrantes, galería)
+│   └── app.js                  # Lógica de render e interacción
 ├── .vscode/
 │   ├── settings.json           # Live Server en puerto 5501
 │   └── launch.json             # Launch de Chrome en http://localhost:5501
@@ -57,38 +60,69 @@ Secciones dentro de `<main>`:
 
 1. **Header sticky** con logo "ACRUX" y navegación: Inicio, Conciertos, Nosotros, Galería, Sumate, Contacto. Los enlaces usan anclas internas.
 2. **Hero** (`#inicio`): fondo `images/Estrella1.png` con overlay oscuro; título "ACRUX / ENSAMBLE VOCAL" y botón "Próximos Conciertos".
-3. **Próximos Conciertos**: ancla vacía `<a id="proxConciertos">` y contenedor `#conciertos-list` que se llena desde `script.js`.
+3. **Próximos Conciertos**: ancla vacía `<a id="proxConciertos">` y contenedor `#conciertos-list` que se llena desde `js/app.js` con los datos de `js/data.js`.
 4. **Sobre Nosotros** (`#sobre-nosotros`): historia del coro (nombre inspirado en Alpha Crucis), director y asistente, y grilla `.members-grid` generada por JS.
-5. **Galería** (`#galeria`): carrusel con 24 imágenes de `images/galeria/` (coro0–coro22, incluyendo coro2a y coro2b). Botones anterior/siguiente.
+5. **Galería** (`#galeria`): carrusel con 24 imágenes. El HTML solo contiene `.carousel-slide` vacío; las imágenes se generan desde el array `galeria` de `js/data.js`.
 6. **Sumate** (`#sumate`): invitación a audiciones con enlace corto al Formulario de Google: `https://forms.gle/JcPsyFKEUiJkVZHD8` (verificado: "Formulario de audición para aspirantes 2026").
 7. **Contacto** (`#contacto`): email de contacto. El enlace de Instagram está comentado.
 8. **Footer**: "© 2026 Ensamble Vocal Acrux"; el año se actualiza dinámicamente con JS (`#year`).
 
 Dependencias externas: Google Fonts (**Italiana**, **Montserrat**, **Open Sans**) y Font Awesome 7.0.0 (cargado pero actualmente sin uso, porque el link de Instagram está comentado).
 
-Los placeholders `<img src="">` del `<nav>` y de Sumate fueron eliminados en la Fase 1.
+Carga de scripts al final del `<body>`:
 
-## 5. Lógica (`script.js`)
-
-Todo corre dentro de `DOMContentLoaded`.
-
-### 5.1 `proximoConcierto`
-
-```js
-{
-  titulo: "",          // VACÍO actualmente
-  descripcion: "",     // VACÍO actualmente
-  img: "images/conciertos/EmocionesCompartidas-2026-10-19.jpeg",
-  programa: [ ... ]    // 10 obras activas; 8 comentadas
-}
+```html
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
 ```
 
-- `fecha`, `hora` y `lugar` están **comentados** en el objeto y en el template, por lo que no se muestran. **Decisión del usuario (28/11/2026):** la sección muestra solo el póster y el programa, sin datos de fecha/hora/lugar hasta que se defina el próximo concierto.
-- El render omite `<h3>`/`<h4>` cuando `titulo`/`descripcion` están vacíos.
-- La imagen del póster usa la clase `.concierto-img` (CSS) en lugar de estilos inline.
-- El programa se ordena con `.sort((a, b) => a.orden - b.orden)` (coerción string→number).
+Son scripts clásicos (no módulos), por lo que el sitio funciona también abriendo `index.html` directamente con `file://`.
 
-**Obras activas (10), en el orden en que se muestran:**
+## 5. Datos y lógica
+
+### 5.1 `js/data.js`
+
+Define `window.ACRUX_DATA` con tres colecciones:
+
+- **`conciertos`**: array de conciertos. Actualmente hay uno activo:
+  ```js
+  {
+      id: "emociones-compartidas",
+      activo: true,
+      mostrarDatos: false, // Fase 1: por ahora solo se muestra el póster
+      titulo: "",
+      descripcion: "",
+      img: "images/conciertos/EmocionesCompartidas-2026-10-19.jpeg",
+      // fecha, hora, lugar, direccion y entrada comentados
+      programa: [ ... ]
+  }
+  ```
+- **`integrantes`**: 36 personas con `nombre` y `cuerda`.
+- **`galeria`**: 24 rutas de imágenes en el orden en que se muestran.
+
+La decisión del usuario (28/11/2026) es mostrar solo el póster y el programa, sin fecha/hora/lugar, hasta que se defina el próximo concierto. Los campos de datos del evento quedaron comentados y `mostrarDatos` en `false`.
+
+### 5.2 `js/app.js`
+
+IIFE con `'use strict'` que lee `window.ACRUX_DATA` y ejecuta todo al `DOMContentLoaded`.
+
+- **`renderConciertos()`**: filtra los conciertos con `activo: true` (o usa todos si ninguno está activo), genera una `.concierto-item` por concierto y muestra un mensaje si no hay datos. Ordena el programa con `Number(a.orden) - Number(b.orden)`.
+- **`renderObra(obra)`**: arma cada `<li>` con los campos opcionales (compositor, letra, arreglo, género, año, etc.) y la nota.
+- **`renderDatosConcierto(concierto)`**: solo renderiza fecha/hora/lugar/dirección/entrada si `mostrarDatos` es `true`.
+- **Toggle del programa**: el botón alterna la clase `.is-open` en `.programa-detail`, actualiza `aria-expanded` y cambia el texto entre "Ver Programa" y "Ocultar Programa".
+- **`renderGaleria()`**: genera las 24 `<img>` dentro de `.carousel-slide`; la primera carga de forma eager y el resto con `loading="lazy"` y `decoding="async"`.
+- **`initCarrusel()`**:
+  - Navegación manual (prev/next) con wrap-around.
+  - Autoplay cada 5 s.
+  - Pausa al pasar el mouse o al enfocar un control; reanuda al salir.
+  - Pausa cuando la pestaña no está visible.
+  - Swipe táctil (umbral de 50 px).
+  - Respeta `prefers-reduced-motion` (no inicia autoplay).
+  - Recalcula el ancho en `resize` y en `load`.
+- **`renderIntegrantes()`**: agrupa por cuerda en el orden Soprano → Contralto → Tenor → Bajo, ordena alfabéticamente con `localeCompare('es')` y agrega un título de grupo (`.members-group-title`).
+- **Año dinámico**: actualiza `#year` con `new Date().getFullYear()`.
+
+### 5.3 Programa activo (10 obras)
 
 | Orden | Título | Autor / detalle |
 |---|---|---|
@@ -105,9 +139,7 @@ Todo corre dentro de `DOMContentLoaded`.
 
 **Obras comentadas (8):** ALLELUIA (Fredrik Sixten), O NATA LUX (Morten Lauridsen), EARTH SONG (Frank Ticheli), SIXTEEN TONS (Merle Travis / Kirby Shaw), LA MORENA (Julio Morales), BALDOSA FLOJA (versión coral Rolando Budini), TE QUIERO (Benedetti / Favero / Cangiano) y SAMBA LANDÓ (Manns / Salinas / Seves, arreglo Joaquín Martínez Dávila).
 
-### 5.2 Integrantes (`integrantesCoro`)
-
-36 personas en total:
+### 5.4 Integrantes (36)
 
 - **Sopranos (9):** Ángela Cano, Gianna Hoheb, Marcia Sanchez, Maria Ines Cabrera, Marina Faggian, Mercedes Bosch, Rocío Pascual, Romina Lombardo, Valeria Valdivieso.
 - **Contraltos (10):** Candelaria, Claudia Corvalán, Florencia Adam, Jesuana Guerra, Jimena Moyano, Lourdes Céspedes, María Fernanda Lavenia, Marianela Severino, Valeria Echenique, Victoria Peinetti.
@@ -115,14 +147,6 @@ Todo corre dentro de `DOMContentLoaded`.
 - **Bajos (8):** Agustín Blanc, Bruno Schafer, Facundo Paez, Gustavo Longo, Kevin Caillet Bois, Matías Corvalán, Norberto Llopiz, Pablo Vergara.
 
 Datos corregidos en la Fase 1: "Critian" → "Cristian" y Denis Ozan se movió al bloque de tenores (su cuerda declarada). Queda pendiente el apellido de "Candelaria".
-
-### 5.3 Funcionalidades
-
-1. **Render del concierto**: póster (260 px, centrado), botón "Ver Programa" y listado de obras con compositor/letra/arreglo/género/año/nota.
-2. **Toggle del programa**: muestra/oculta `.programa-detail` y cambia el texto del botón a "Ocultar Programa".
-3. **Carrusel**: navegación manual (prev/next) + rotación automática cada 5 s; recalcula el ancho en `resize`; vuelve al inicio/final al pasar el límite.
-4. **Grilla de integrantes**: genera una `.member-card` por persona con nombre y cuerda.
-5. **Año dinámico del footer**: toma el año actual con `new Date().getFullYear()`.
 
 ## 6. Estilos (`style.css`)
 
@@ -143,8 +167,11 @@ Variables en `:root`:
 - `.container`: 80 % de ancho, máx. 1200 px, fondo negro, bordes redondeados.
 - `section:nth-child(even)` pinta `--light-gray`; por el ancla intermedia `<a id="proxConciertos">`, los hijos pares reales son `#sobre-nosotros` y `#sumate` (el resto queda negro por `.container`).
 - Grilla de integrantes: `repeat(auto-fit, minmax(180px, 1fr))`.
+- `.members-group-title`: título de cuerda que ocupa toda la fila (`grid-column: 1 / -1`).
 - Carrusel: alto fijo 450 px (300 px en móvil), `object-fit: cover`, transición 0.5 s.
 - `.concierto-img`: póster centrado, `max-width: 100%`, alto automático.
+- `.programa-detail` oculto por defecto; `.programa-detail.is-open` lo muestra.
+- `.obra-titulo`: color de acento para el título de cada obra.
 - Responsive: único breakpoint en `max-width: 768px` (nav vertical, hero y títulos más chicos, grilla a 140 px mínimos).
 - El botón `.btn` usa fondo `--accent-color` y hover a `--white` (queda casi negro).
 
@@ -165,10 +192,10 @@ Página independiente con fondo `estrellas.jpg`, tarjeta semitransparente y tipo
 Tres variantes de un flyer SVG (viewBox 680×900) para el concierto:
 
 - **Fecha:** 5 de julio de 2026, 20:00 hs en el HTML (el póster `EmocionesCompartidas.jpeg` dice 21:00 hs).
-- **Lugar:** Basílica Nuestra Señora de Luján de Cuyo, Santa María de Oro 289, Luján de Cuyo
-- **Entrada libre**
-- **Director:** Ricardo Portillo
-- **Web:** ensamblevocalacrux.netlify.app
+- **Lugar:** Basílica Nuestra Señora de Luján de Cuyo, Santa María de Oro 289, Luján de Cuyo.
+- **Entrada libre.**
+- **Director:** Ricardo Portillo.
+- **Web:** ensamblevocalacrux.netlify.app.
 - Estética: fondo azul noche, estrellas, Cruz del Sur, detalles y tipografía dorada (`#C9A84C`), ACRUX en blanco.
 
 Diferencias entre variantes:
@@ -185,7 +212,7 @@ Diferencias entre variantes:
 
 ## 8. Problemas conocidos / TODO
 
-**Resueltos en la Fase 1 (28/11/2026):**
+**Resueltos en Fase 1 (28/11/2026):**
 - Tipografía `Montserral` → `Montserrat`.
 - Imágenes vacías del nav y de Sumate eliminadas.
 - Formulario de audiciones unificado al enlace corto `forms.gle/JcPsyFKEUiJkVZHD8`.
@@ -194,19 +221,28 @@ Diferencias entre variantes:
 - "Critian" → "Cristian" y Denis Ozan movido al bloque de tenores.
 - `flyers/flyers/index.html` reparado con `flyers/flyers/style.css`.
 
+**Resueltos en Fase 2 (28/11/2026):**
+- Datos separados de la lógica (`js/data.js` + `js/app.js`).
+- Galería generada desde un array (ya no hay 24 `<img>` hardcodeadas en el HTML).
+- Integrantes agrupados por cuerda y ordenados alfabéticamente.
+- Carrusel con pausa en hover/foco, swipe, `prefers-reduced-motion` y pausa al ocultar la pestaña.
+- Programa con clase `.is-open` y `aria-expanded`.
+- `script.js` eliminado.
+
 **Pendientes:**
 1. **Concierto:** por decisión del usuario, la sección muestra solo el póster y el programa, sin título/fecha/hora/lugar. Completar cuando se defina el próximo concierto (o cambiar la sección a "Último Concierto" si se quiere mostrar el del 18/10/2026).
 2. **Desalineación con flyers:** el flyer del 5/7/2026 (21:00 según el póster, 20:00 según el HTML) no coincide con la imagen activa del 18/10/2026. Revisar contenido y horarios cuando se reutilicen.
 3. **Flyers duplicados:** el usuario decidió conservar las tres variantes por ahora. Reevaluar más adelante.
-4. **Apellido de Candelaria:** completar en `integrantesCoro`.
+4. **Apellido de Candelaria:** completar en `js/data.js`.
 5. **Font Awesome sin uso:** se carga el CDN pero no hay íconos activos (Instagram está comentado).
 6. **Órdenes duplicados en obras comentadas:** varias usan `orden: "3"` y `"7"` repetidos; si se reactivan, definir un orden único.
 7. **Remotos Git inconsistentes:** ver §9.
 8. **Sin `.gitignore`:** evaluar agregarlo (por ejemplo, para `.vscode/` si no se quiere versionar).
+9. **Fase 3 pendiente:** refactor de CSS/HTML y accesibilidad (box-sizing, overflow móvil, selectores muertos, metadatos, etc.).
 
 ## 9. Configuración y remotos
 
-- **Desarrollo local:** Live Server en el puerto **5501** (`.vscode/settings.json`) y launch de Chrome apuntando a `http://localhost:5501` (`.vscode/launch.json`). También se puede abrir `index.html` directamente.
+- **Desarrollo local:** Live Server en el puerto **5501** (`.vscode/settings.json`) y launch de Chrome apuntando a `http://localhost:5501` (`.vscode/launch.json`). También se puede abrir `index.html` directamente porque los scripts son clásicos.
 - **Remotos Git:**
   - `acrux` → `https://github.com/nllopiz/acrux.git`
   - `origin` → `https://github.com/nlllopiz/acrux.git`
@@ -216,8 +252,12 @@ Diferencias entre variantes:
 ## 10. Historial reciente
 
 **Fase 1 aplicada el 28/11/2026** — commit `690c97b` ("fase 1: correcciones de datos, formulario y estilos").
+**Fase 2 aplicada el 28/11/2026** — commit `9cea569` ("fase 2: separa datos y logica, galeria dinamica y carrusel mejorado").
 
 ```
+9cea569 fase 2: separa datos y logica, galeria dinamica y carrusel mejorado
+97cc18d docs: registra el commit de la fase 1 en MEMORY.md
+690c97b fase 1: correcciones de datos, formulario y estilos
 c530653 correccion ruta imagen
 deefb2f cambio imagen concierto
 41663ec correcciones
@@ -232,9 +272,10 @@ a59e242 corrección integrantes
 
 ## 11. Convenciones para futuras ediciones
 
-- El contenido editable (concierto, programa, integrantes) vive en `script.js`, no en el HTML.
+- **Contenido** (conciertos, programa, integrantes, galería): editar `js/data.js`, no el HTML.
+- **Lógica**: editar `js/app.js`. Mantener los scripts clásicos (sin módulos) para conservar la compatibilidad con `file://`.
+- No agregar imágenes de galería directamente en `index.html`: sumarlas al array `galeria` de `js/data.js`.
 - Mantener el idioma español (`lang="es"`) y el tono del contenido.
 - Respetar las variables de color de `:root`; no introducir colores sueltos salvo en flyers (que usan su propia paleta dorada/azul noche).
-- Las fotos de galería van en `images/galeria/` y se agregan también como `<img>` en `index.html` (el carrusel no se autogenera).
 - Los flyers son piezas independientes y no comparten el CSS del sitio principal.
-- Probar los cambios con Live Server en el puerto 5501 y en vista móvil (≤768 px).
+- Probar los cambios con Live Server en el puerto 5501 y en vista móvil (≤768 px). También se puede validar el render con Chrome headless (`--dump-dom` y `--screenshot`).
