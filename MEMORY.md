@@ -19,6 +19,9 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 - **Fase 2 aplicada (28/11/2026):** datos separados en `js/data.js`, lógica en `js/app.js`, galería e integrantes generados dinámicamente, carrusel mejorado y `script.js` eliminado. Commit `9cea569`.
 - **Fase 3 aplicada (28/11/2026):** refactor de CSS/HTML, `box-sizing`, corrección de overflow móvil, eliminación de selectores muertos, metadatos, skip link, foco visible, mejoras de contraste y `prefers-reduced-motion`. Commit `2cbb0f2`.
 - **Fase 4 aplicada (28/11/2026):** SEO y performance básica: metadatos Open Graph/Twitter/JSON-LD, canonical, robots, preload del hero, hero convertido a JPEG optimizado, lazy loading en el póster y `fetchpriority` en la primera imagen de la galería. Commit `a4ff2b0`.
+- **Fase 5 aplicada (28/11/2026):** mejoras en flyers y documentación: metadatos, fuentes consolidadas, fondo responsive, alt descriptivo en el QR y README de variantes. Commit `cefc2f2`.
+- **Fase 6 aplicada (28/11/2026):** infraestructura y SEO técnico: `.gitignore`, `netlify.toml` con headers y cache, `robots.txt`, `sitemap.xml` y favicon SVG. Commit `ea536f5`.
+- **Plan inicial completado:** se aplicaron las 6 fases acordadas. Quedan pendientes los datos del próximo concierto, el apellido de Candelaria, los remotos Git y la optimización de imágenes de galería.
 - Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, 24 slides, 36 integrantes, 4 grupos por cuerda, sticky header y toggle del programa funcionando.
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
 - No hay `.gitignore` en el proyecto.
@@ -30,6 +33,11 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 Web Acrux/
 ├── index.html                  # Página principal
 ├── style.css                   # Estilos del sitio principal
+├── favicon.svg                 # Favicon SVG
+├── .gitignore                  # Archivos ignorados por Git
+├── netlify.toml                # Configuración de deploy y headers
+├── robots.txt                  # Reglas para crawlers
+├── sitemap.xml                 # Mapa del sitio
 ├── MEMORY.md                   # Este documento
 ├── js/
 │   ├── data.js                 # Datos editables (conciertos, integrantes, galería)
@@ -75,7 +83,7 @@ El `<head>` define título ("Ensamble Vocal Acrux | Coro de Mendoza"), `meta des
 
 Dependencias externas: solo Google Fonts (**Italiana** y **Montserrat**). Se quitaron **Open Sans** y **Font Awesome** por no tener uso.
 
-SEO: title, meta description, author, theme-color, robots, canonical, Open Graph, Twitter Card, JSON-LD (`MusicGroup`) y preload del hero.
+SEO: title, meta description, author, theme-color, robots, canonical, Open Graph, Twitter Card, JSON-LD (`MusicGroup`) y preload del hero. El sitio también define un favicon SVG y hay `robots.txt`/`sitemap.xml` en la raíz.
 
 Carga de scripts al final del `<body>`:
 
@@ -261,16 +269,27 @@ Diferencias entre variantes:
 - Lazy loading, `decoding="async"` y dimensiones en el póster.
 - `fetchpriority="high"` en la primera imagen de la galería.
 
+**Resueltos en Fase 5 (28/11/2026):**
+- Metadatos, theme-color y fuentes consolidadas en `flyers/flyers`.
+- `role="img"` y comentario de verificación de horario en el flyer.
+- Metadatos y fondo responsive en `flyers/audiciones`.
+- Alt descriptivo en el QR.
+- README en `flyers/` con las variantes.
+
+**Resueltos en Fase 6 (28/11/2026):**
+- `.gitignore`, `netlify.toml` con headers y cache.
+- `robots.txt` y `sitemap.xml`.
+- Favicon SVG y su referencia en el head.
+
 **Pendientes:**
 1. **Concierto:** por decisión del usuario, la sección muestra solo el póster y el programa, sin título/fecha/hora/lugar. Completar cuando se defina el próximo concierto (o cambiar la sección a "Último Concierto" si se quiere mostrar el del 18/10/2026).
 2. **Desalineación con flyers:** el flyer del 5/7/2026 (21:00 según el póster, 20:00 según el HTML) no coincide con la imagen activa del 18/10/2026. Revisar contenido y horarios cuando se reutilicen.
 3. **Flyers duplicados:** el usuario decidió conservar las tres variantes por ahora. Reevaluar más adelante.
 4. **Apellido de Candelaria:** completar en `js/data.js`.
 5. **Órdenes duplicados en obras comentadas:** varias usan `orden: "3"` y `"7"` repetidos; si se reactivan, definir un orden único.
-6. **Remotos Git inconsistentes:** ver §9.
-7. **Sin `.gitignore`:** evaluar agregarlo (por ejemplo, para `.vscode/` si no se quiere versionar).
-8. **Ícono de Instagram:** el enlace sigue comentado y se quitó Font Awesome. Si se reactiva, agregar un SVG inline o volver a cargar el CDN.
-9. **Imágenes de galería sobredimensionadas:** varias superan 1 MB y 3000 px de ancho; conviene redimensionar/comprimir en una fase posterior.
+6. **Remotos Git inconsistentes:** ver §9 (sigue pendiente; no se hizo `push`).
+7. **Ícono de Instagram:** el enlace sigue comentado y se quitó Font Awesome. Si se reactiva, agregar un SVG inline o volver a cargar el CDN.
+8. **Imágenes de galería sobredimensionadas:** varias superan 1 MB y 3000 px de ancho; conviene redimensionar/comprimir en una fase posterior.
 
 ## 9. Configuración y remotos
 
@@ -287,8 +306,12 @@ Diferencias entre variantes:
 **Fase 2 aplicada el 28/11/2026** — commit `9cea569` ("fase 2: separa datos y logica, galeria dinamica y carrusel mejorado").
 **Fase 3 aplicada el 28/11/2026** — commit `2cbb0f2` ("fase 3: refactor de css y html, accesibilidad y responsive").
 **Fase 4 aplicada el 28/11/2026** — commit `a4ff2b0` ("fase 4: seo y performance basica").
+**Fase 5 aplicada el 28/11/2026** — commit `cefc2f2` ("fase 5: mejoras en flyers y documentacion").
+**Fase 6 aplicada el 28/11/2026** — commit `ea536f5` ("fase 6: infraestructura y seo tecnico").
 
 ```
+ea536f5 fase 6: infraestructura y seo tecnico
+cefc2f2 fase 5: mejoras en flyers y documentacion
 a4ff2b0 fase 4: seo y performance basica
 2cbb0f2 fase 3: refactor de css y html, accesibilidad y responsive
 63c0ce5 docs: actualiza MEMORY.md con la fase 2
