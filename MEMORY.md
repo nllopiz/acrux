@@ -18,6 +18,7 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 - **Fase 1 aplicada (28/11/2026):** tipografía corregida, footer con año dinámico, imágenes vacías eliminadas, formulario unificado, datos de integrantes corregidos y `flyers/flyers/index.html` reparado. Commit `690c97b`.
 - **Fase 2 aplicada (28/11/2026):** datos separados en `js/data.js`, lógica en `js/app.js`, galería e integrantes generados dinámicamente, carrusel mejorado y `script.js` eliminado. Commit `9cea569`.
 - **Fase 3 aplicada (28/11/2026):** refactor de CSS/HTML, `box-sizing`, corrección de overflow móvil, eliminación de selectores muertos, metadatos, skip link, foco visible, mejoras de contraste y `prefers-reduced-motion`. Commit `2cbb0f2`.
+- **Fase 4 aplicada (28/11/2026):** SEO y performance básica: metadatos Open Graph/Twitter/JSON-LD, canonical, robots, preload del hero, hero convertido a JPEG optimizado, lazy loading en el póster y `fetchpriority` en la primera imagen de la galería. Commit `a4ff2b0`.
 - Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, 24 slides, 36 integrantes, 4 grupos por cuerda, sticky header y toggle del programa funcionando.
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
 - No hay `.gitignore` en el proyecto.
@@ -37,7 +38,7 @@ Web Acrux/
 │   ├── settings.json           # Live Server en puerto 5501
 │   └── launch.json             # Launch de Chrome en http://localhost:5501
 ├── images/
-│   ├── Estrella1.png           # Fondo del hero
+│   ├── Estrella1.jpg           # Fondo del hero (JPEG optimizado)
 │   ├── conciertos/             # 6 imágenes de conciertos
 │   ├── convocatorias/          # 3 imágenes de convocatorias
 │   └── galeria/                # 24 fotos del carrusel
@@ -62,7 +63,7 @@ La página incluye un **skip link** ("Saltar al contenido") y un bloque `<noscri
 Secciones dentro de `<main>`:
 
 1. **Header sticky** con logo "ACRUX" y navegación: Inicio, Conciertos, Nosotros, Galería, Sumate, Contacto. Los enlaces usan anclas internas y el `<nav>` tiene `aria-label="Navegación principal"`.
-2. **Hero** (`#inicio`): fondo `images/Estrella1.png` con overlay oscuro; título "ACRUX / ENSAMBLE VOCAL" y botón "Próximos Conciertos".
+2. **Hero** (`#inicio`): fondo `images/Estrella1.jpg` (JPEG optimizado, 94 KB) con overlay oscuro; título "ACRUX / ENSAMBLE VOCAL" y botón "Próximos Conciertos". El hero se precarga con `<link rel="preload">`.
 3. **Próximos Conciertos** (`#proxConciertos`): la sección tiene el id directamente (se eliminó el ancla vacía) y el contenedor `#conciertos-list` se llena desde `js/app.js` con los datos de `js/data.js`.
 4. **Sobre Nosotros** (`#sobre-nosotros`, con `.section-alt`): historia del coro (nombre inspirado en Alpha Crucis), director y asistente, y grilla `.members-grid` generada por JS.
 5. **Galería** (`#galeria`): carrusel con 24 imágenes. El HTML solo contiene `.carousel-slide` vacío; las imágenes se generan desde el array `galeria` de `js/data.js`. El carrusel es una región accesible (`role="region"`, `aria-roledescription="carrusel"`, `aria-label="Galería de fotos"`) y los botones tienen `type="button"` y etiquetas descriptivas.
@@ -73,6 +74,8 @@ Secciones dentro de `<main>`:
 El `<head>` define título ("Ensamble Vocal Acrux | Coro de Mendoza"), `meta description`, `author` y `theme-color`.
 
 Dependencias externas: solo Google Fonts (**Italiana** y **Montserrat**). Se quitaron **Open Sans** y **Font Awesome** por no tener uso.
+
+SEO: title, meta description, author, theme-color, robots, canonical, Open Graph, Twitter Card, JSON-LD (`MusicGroup`) y preload del hero.
 
 Carga de scripts al final del `<body>`:
 
@@ -251,6 +254,13 @@ Diferencias entre variantes:
 - Foco visible, `scroll-margin-top` y `prefers-reduced-motion`.
 - Corrección del selector `.contact-btn` (estaba bajo `#contacto` y el botón vive en `#sumate`).
 
+**Resueltos en Fase 4 (28/11/2026):**
+- Metadatos Open Graph, Twitter Card y JSON-LD (`MusicGroup`).
+- Canonical, robots y preload del hero.
+- Hero convertido de PNG (1.5 MB) a JPEG optimizado (94 KB).
+- Lazy loading, `decoding="async"` y dimensiones en el póster.
+- `fetchpriority="high"` en la primera imagen de la galería.
+
 **Pendientes:**
 1. **Concierto:** por decisión del usuario, la sección muestra solo el póster y el programa, sin título/fecha/hora/lugar. Completar cuando se defina el próximo concierto (o cambiar la sección a "Último Concierto" si se quiere mostrar el del 18/10/2026).
 2. **Desalineación con flyers:** el flyer del 5/7/2026 (21:00 según el póster, 20:00 según el HTML) no coincide con la imagen activa del 18/10/2026. Revisar contenido y horarios cuando se reutilicen.
@@ -260,6 +270,7 @@ Diferencias entre variantes:
 6. **Remotos Git inconsistentes:** ver §9.
 7. **Sin `.gitignore`:** evaluar agregarlo (por ejemplo, para `.vscode/` si no se quiere versionar).
 8. **Ícono de Instagram:** el enlace sigue comentado y se quitó Font Awesome. Si se reactiva, agregar un SVG inline o volver a cargar el CDN.
+9. **Imágenes de galería sobredimensionadas:** varias superan 1 MB y 3000 px de ancho; conviene redimensionar/comprimir en una fase posterior.
 
 ## 9. Configuración y remotos
 
@@ -275,8 +286,10 @@ Diferencias entre variantes:
 **Fase 1 aplicada el 28/11/2026** — commit `690c97b` ("fase 1: correcciones de datos, formulario y estilos").
 **Fase 2 aplicada el 28/11/2026** — commit `9cea569` ("fase 2: separa datos y logica, galeria dinamica y carrusel mejorado").
 **Fase 3 aplicada el 28/11/2026** — commit `2cbb0f2` ("fase 3: refactor de css y html, accesibilidad y responsive").
+**Fase 4 aplicada el 28/11/2026** — commit `a4ff2b0` ("fase 4: seo y performance basica").
 
 ```
+a4ff2b0 fase 4: seo y performance basica
 2cbb0f2 fase 3: refactor de css y html, accesibilidad y responsive
 63c0ce5 docs: actualiza MEMORY.md con la fase 2
 9cea569 fase 2: separa datos y logica, galeria dinamica y carrusel mejorado
