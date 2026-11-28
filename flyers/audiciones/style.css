@@ -1,7 +1,12 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    height: 100vh;
-    background-color: black;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -9,11 +14,15 @@ body {
     color: white;
 
     /* Fondo espacial */
-    background: url("estrellas.jpg");
+    background-color: black;
+    background-image: url("estrellas.jpg");
+    background-size: cover;
+    background-position: center;
 }
 
 .poster {
-    width: 320px;
+    width: 100%;
+    max-width: 320px;
     padding: 40px 30px;
     text-align: center;
 
