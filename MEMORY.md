@@ -17,7 +17,8 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 - Rama activa: `main`
 - **Fase 1 aplicada (28/11/2026):** tipografía corregida, footer con año dinámico, imágenes vacías eliminadas, formulario unificado, datos de integrantes corregidos y `flyers/flyers/index.html` reparado. Commit `690c97b`.
 - **Fase 2 aplicada (28/11/2026):** datos separados en `js/data.js`, lógica en `js/app.js`, galería e integrantes generados dinámicamente, carrusel mejorado y `script.js` eliminado. Commit `9cea569`.
-- Verificado con Chrome headless: 24 slides, 36 integrantes, 4 grupos por cuerda y toggle del programa funcionando.
+- **Fase 3 aplicada (28/11/2026):** refactor de CSS/HTML, `box-sizing`, corrección de overflow móvil, eliminación de selectores muertos, metadatos, skip link, foco visible, mejoras de contraste y `prefers-reduced-motion`. Commit `2cbb0f2`.
+- Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, 24 slides, 36 integrantes, 4 grupos por cuerda, sticky header y toggle del programa funcionando.
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
 - No hay `.gitignore` en el proyecto.
 - No hay `netlify.toml` ni scripts de build: el deploy es estático.
@@ -56,18 +57,22 @@ Web Acrux/
 
 ## 4. Sitio principal (`index.html`)
 
+La página incluye un **skip link** ("Saltar al contenido") y un bloque `<noscript>` con vías de contacto. El `<main>` tiene `id="contenido"` y `tabindex="-1"` para recibir el foco.
+
 Secciones dentro de `<main>`:
 
-1. **Header sticky** con logo "ACRUX" y navegación: Inicio, Conciertos, Nosotros, Galería, Sumate, Contacto. Los enlaces usan anclas internas.
+1. **Header sticky** con logo "ACRUX" y navegación: Inicio, Conciertos, Nosotros, Galería, Sumate, Contacto. Los enlaces usan anclas internas y el `<nav>` tiene `aria-label="Navegación principal"`.
 2. **Hero** (`#inicio`): fondo `images/Estrella1.png` con overlay oscuro; título "ACRUX / ENSAMBLE VOCAL" y botón "Próximos Conciertos".
-3. **Próximos Conciertos**: ancla vacía `<a id="proxConciertos">` y contenedor `#conciertos-list` que se llena desde `js/app.js` con los datos de `js/data.js`.
-4. **Sobre Nosotros** (`#sobre-nosotros`): historia del coro (nombre inspirado en Alpha Crucis), director y asistente, y grilla `.members-grid` generada por JS.
-5. **Galería** (`#galeria`): carrusel con 24 imágenes. El HTML solo contiene `.carousel-slide` vacío; las imágenes se generan desde el array `galeria` de `js/data.js`.
-6. **Sumate** (`#sumate`): invitación a audiciones con enlace corto al Formulario de Google: `https://forms.gle/JcPsyFKEUiJkVZHD8` (verificado: "Formulario de audición para aspirantes 2026").
+3. **Próximos Conciertos** (`#proxConciertos`): la sección tiene el id directamente (se eliminó el ancla vacía) y el contenedor `#conciertos-list` se llena desde `js/app.js` con los datos de `js/data.js`.
+4. **Sobre Nosotros** (`#sobre-nosotros`, con `.section-alt`): historia del coro (nombre inspirado en Alpha Crucis), director y asistente, y grilla `.members-grid` generada por JS.
+5. **Galería** (`#galeria`): carrusel con 24 imágenes. El HTML solo contiene `.carousel-slide` vacío; las imágenes se generan desde el array `galeria` de `js/data.js`. El carrusel es una región accesible (`role="region"`, `aria-roledescription="carrusel"`, `aria-label="Galería de fotos"`) y los botones tienen `type="button"` y etiquetas descriptivas.
+6. **Sumate** (`#sumate`, con `.section-alt`): invitación a audiciones con enlace corto al Formulario de Google: `https://forms.gle/JcPsyFKEUiJkVZHD8` (verificado: "Formulario de audición para aspirantes 2026").
 7. **Contacto** (`#contacto`): email de contacto. El enlace de Instagram está comentado.
 8. **Footer**: "© 2026 Ensamble Vocal Acrux"; el año se actualiza dinámicamente con JS (`#year`).
 
-Dependencias externas: Google Fonts (**Italiana**, **Montserrat**, **Open Sans**) y Font Awesome 7.0.0 (cargado pero actualmente sin uso, porque el link de Instagram está comentado).
+El `<head>` define título ("Ensamble Vocal Acrux | Coro de Mendoza"), `meta description`, `author` y `theme-color`.
+
+Dependencias externas: solo Google Fonts (**Italiana** y **Montserrat**). Se quitaron **Open Sans** y **Font Awesome** por no tener uso.
 
 Carga de scripts al final del `<body>`:
 
@@ -158,22 +163,30 @@ Variables en `:root`:
 | `--secondary-color` | `#16A2BA` | azul medio |
 | `--accent-color` | `#20d6f6` | celeste de acentos |
 | `--text-color` | `rgb(203, 203, 203)` | texto claro |
-| `--light-gray` | `#0c3146` | fondo de secciones pares |
+| `--light-gray` | `#0c3146` | fondo de las secciones alternas |
 | `--background` | `#051118` | fondo general |
-| `--white` | `#01090b` | "blanco" oscuro para tarjetas |
+| `--panel-color` | `#01090b` | fondo casi negro de las tarjetas (antes `--white`) |
 
-- Tipografía: **Italiana** para títulos/logo/botones; **Montserrat** para el cuerpo (typo corregido en Fase 1); Open Sans declarada pero poco usada.
-- Header sticky con sombra; hero al 80 vh con overlay `rgba(0,0,0,0.3)`.
-- `.container`: 80 % de ancho, máx. 1200 px, fondo negro, bordes redondeados.
-- `section:nth-child(even)` pinta `--light-gray`; por el ancla intermedia `<a id="proxConciertos">`, los hijos pares reales son `#sobre-nosotros` y `#sumate` (el resto queda negro por `.container`).
+- Reset global con `box-sizing: border-box` para todos los elementos.
+- `html { scroll-behavior: smooth }`; se desactiva con `prefers-reduced-motion`.
+- `body` usa `overflow-x: hidden` + `overflow-x: clip` como red de seguridad; el layout ya no desborda en 320 px.
+- Tipografía: **Italiana** para títulos/logo/botones; **Montserrat** para el cuerpo. Se eliminó Open Sans.
+- Header sticky con sombra; hero al 80 vh (mín. 70 vh en móvil) con overlay `rgba(0,0,0,0.3)`.
+- `.container`: 80 % de ancho, máx. 1200 px, fondo negro, bordes redondeados; en móvil ocupa el 100 %.
+- `.container.section-alt` pinta `--light-gray` en `#sobre-nosotros` y `#sumate`; reemplaza el frágil `section:nth-child(even)`.
+- `[id]` tiene `scroll-margin-top` (110 px; 170 px en móvil) para compensar el header sticky.
+- Skip link visible al enfocar y outlines `:focus-visible` para enlaces y botones.
 - Grilla de integrantes: `repeat(auto-fit, minmax(180px, 1fr))`.
 - `.members-group-title`: título de cuerda que ocupa toda la fila (`grid-column: 1 / -1`).
-- Carrusel: alto fijo 450 px (300 px en móvil), `object-fit: cover`, transición 0.5 s.
+- Carrusel: alto fijo 450 px (300 px en tablet, 220 px en móvil), `object-fit: cover`, transición 0.5 s.
 - `.concierto-img`: póster centrado, `max-width: 100%`, alto automático.
 - `.programa-detail` oculto por defecto; `.programa-detail.is-open` lo muestra.
 - `.obra-titulo`: color de acento para el título de cada obra.
-- Responsive: único breakpoint en `max-width: 768px` (nav vertical, hero y títulos más chicos, grilla a 140 px mínimos).
-- El botón `.btn` usa fondo `--accent-color` y hover a `--white` (queda casi negro).
+- `.director-info` y `.member-card` usan texto claro `#eaeaea`; los títulos internos del director son blancos. Los enlaces usan `--accent-color` y hover blanco para mejorar el contraste.
+- El botón `.btn` usa fondo `--accent-color` con texto `--background`; hover a `--primary-color` con texto blanco.
+- Responsive: breakpoints en 768 px y 480 px (nav vertical, hero y títulos más chicos, grilla a 140 px, carrusel 300/220 px, `#conciertos-list` a una columna).
+- `@media (prefers-reduced-motion: reduce)` desactiva scroll suave, transiciones y animaciones.
+- Se eliminaron selectores muertos (`.profile-pic`, `.profile-pic-small`, `.sumateConvImg`) y la regla `.hero p`.
 
 ## 7. Flyers
 
@@ -229,16 +242,24 @@ Diferencias entre variantes:
 - Programa con clase `.is-open` y `aria-expanded`.
 - `script.js` eliminado.
 
+**Resueltos en Fase 3 (28/11/2026):**
+- `box-sizing: border-box` global y corrección del overflow horizontal en móvil (verificado a 320 px).
+- Reemplazo de `section:nth-child(even)` por `.container.section-alt`.
+- Eliminación de selectores muertos, Open Sans y Font Awesome.
+- Metadatos (title, description, author, theme-color), skip link, `aria-label` en nav y carrusel, `type="button"` y `noscript`.
+- Contraste de enlaces, botones, tarjetas y textos secundarios.
+- Foco visible, `scroll-margin-top` y `prefers-reduced-motion`.
+- Corrección del selector `.contact-btn` (estaba bajo `#contacto` y el botón vive en `#sumate`).
+
 **Pendientes:**
 1. **Concierto:** por decisión del usuario, la sección muestra solo el póster y el programa, sin título/fecha/hora/lugar. Completar cuando se defina el próximo concierto (o cambiar la sección a "Último Concierto" si se quiere mostrar el del 18/10/2026).
 2. **Desalineación con flyers:** el flyer del 5/7/2026 (21:00 según el póster, 20:00 según el HTML) no coincide con la imagen activa del 18/10/2026. Revisar contenido y horarios cuando se reutilicen.
 3. **Flyers duplicados:** el usuario decidió conservar las tres variantes por ahora. Reevaluar más adelante.
 4. **Apellido de Candelaria:** completar en `js/data.js`.
-5. **Font Awesome sin uso:** se carga el CDN pero no hay íconos activos (Instagram está comentado).
-6. **Órdenes duplicados en obras comentadas:** varias usan `orden: "3"` y `"7"` repetidos; si se reactivan, definir un orden único.
-7. **Remotos Git inconsistentes:** ver §9.
-8. **Sin `.gitignore`:** evaluar agregarlo (por ejemplo, para `.vscode/` si no se quiere versionar).
-9. **Fase 3 pendiente:** refactor de CSS/HTML y accesibilidad (box-sizing, overflow móvil, selectores muertos, metadatos, etc.).
+5. **Órdenes duplicados en obras comentadas:** varias usan `orden: "3"` y `"7"` repetidos; si se reactivan, definir un orden único.
+6. **Remotos Git inconsistentes:** ver §9.
+7. **Sin `.gitignore`:** evaluar agregarlo (por ejemplo, para `.vscode/` si no se quiere versionar).
+8. **Ícono de Instagram:** el enlace sigue comentado y se quitó Font Awesome. Si se reactiva, agregar un SVG inline o volver a cargar el CDN.
 
 ## 9. Configuración y remotos
 
@@ -253,8 +274,11 @@ Diferencias entre variantes:
 
 **Fase 1 aplicada el 28/11/2026** — commit `690c97b` ("fase 1: correcciones de datos, formulario y estilos").
 **Fase 2 aplicada el 28/11/2026** — commit `9cea569` ("fase 2: separa datos y logica, galeria dinamica y carrusel mejorado").
+**Fase 3 aplicada el 28/11/2026** — commit `2cbb0f2` ("fase 3: refactor de css y html, accesibilidad y responsive").
 
 ```
+2cbb0f2 fase 3: refactor de css y html, accesibilidad y responsive
+63c0ce5 docs: actualiza MEMORY.md con la fase 2
 9cea569 fase 2: separa datos y logica, galeria dinamica y carrusel mejorado
 97cc18d docs: registra el commit de la fase 1 en MEMORY.md
 690c97b fase 1: correcciones de datos, formulario y estilos
@@ -277,5 +301,8 @@ a59e242 corrección integrantes
 - No agregar imágenes de galería directamente en `index.html`: sumarlas al array `galeria` de `js/data.js`.
 - Mantener el idioma español (`lang="es"`) y el tono del contenido.
 - Respetar las variables de color de `:root`; no introducir colores sueltos salvo en flyers (que usan su propia paleta dorada/azul noche).
+- Para alternar el fondo de una sección, usar `.container.section-alt`; no depender de `nth-child`.
+- Mantener las mejoras de accesibilidad: textos `alt`, `aria-label`, foco visible, skip link y contraste suficiente.
+- Evitar reintroducir Font Awesome u Open Sans si no se usan.
 - Los flyers son piezas independientes y no comparten el CSS del sitio principal.
-- Probar los cambios con Live Server en el puerto 5501 y en vista móvil (≤768 px). También se puede validar el render con Chrome headless (`--dump-dom` y `--screenshot`).
+- Probar los cambios con Live Server en el puerto 5501 y en 320, 390, 768 y 1440 px. También se puede validar el render con Chrome headless (`--dump-dom` y `--screenshot`) o con CDP para emular viewports chicos.
