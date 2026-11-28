@@ -43,7 +43,8 @@ Web Acrux/
 │   ├── data.js                 # Datos editables (conciertos, integrantes, galería)
 │   └── app.js                  # Lógica de render e interacción
 ├── scripts/
-│   └── actualizar-galeria.js   # Sincroniza images/galeria/ con el array galeria de data.js
+│   ├── actualizar-galeria.js   # Sincroniza images/galeria/ con el array galeria de data.js
+│   └── normalizar-imagenes.py  # Redimensiona y recomprime imágenes (max 1600 px, JPEG calidad 82)
 ├── .vscode/
 │   ├── settings.json           # Live Server en puerto 5501
 │   └── launch.json             # Launch de Chrome en http://localhost:5501
@@ -283,6 +284,10 @@ Diferencias entre variantes:
 - `robots.txt` y `sitemap.xml`.
 - Favicon SVG y su referencia en el head.
 
+**Normalización de imágenes (28/11/2026):**
+- Se agregó `scripts/normalizar-imagenes.py` (Pillow): redimensiona a máx. 1600 px y recomprime como JPEG progresivo calidad 82.
+- Se aplicó a `images/galeria/` e `images/conciertos/`: 30 imágenes, de 12,8 MB a 5,3 MB (≈56 % menos). `coro12.jpeg` pasó de 1600×2843 a 900×1600.
+
 **Pendientes:**
 1. **Concierto:** por decisión del usuario, la sección muestra solo el póster y el programa, sin título/fecha/hora/lugar. Completar cuando se defina el próximo concierto (o cambiar la sección a "Último Concierto" si se quiere mostrar el del 18/10/2026).
 2. **Desalineación con flyers:** el flyer del 5/7/2026 (21:00 según el póster, 20:00 según el HTML) no coincide con la imagen activa del 18/10/2026. Revisar contenido y horarios cuando se reutilicen.
@@ -291,7 +296,6 @@ Diferencias entre variantes:
 5. **Órdenes duplicados en obras comentadas:** varias usan `orden: "3"` y `"7"` repetidos; si se reactivan, definir un orden único.
 6. **Remotos Git inconsistentes:** ver §9 (sigue pendiente; no se hizo `push`).
 7. **Ícono de Instagram:** el enlace sigue comentado y se quitó Font Awesome. Si se reactiva, agregar un SVG inline o volver a cargar el CDN.
-8. **Imágenes de galería sobredimensionadas:** varias superan 1 MB y 3000 px de ancho; conviene redimensionar/comprimir en una fase posterior.
 
 ## 9. Configuración y remotos
 
@@ -310,8 +314,10 @@ Diferencias entre variantes:
 **Fase 4 aplicada el 28/11/2026** — commit `a4ff2b0` ("fase 4: seo y performance basica").
 **Fase 5 aplicada el 28/11/2026** — commit `cefc2f2` ("fase 5: mejoras en flyers y documentacion").
 **Fase 6 aplicada el 28/11/2026** — commit `ea536f5` ("fase 6: infraestructura y seo tecnico").
+**Normalización de imágenes (28/11/2026)** — commit `5a2ca1e` + cambios binarios.
 
 ```
+5a2ca1e feat: script para sincronizar la galeria con la carpeta de imagenes
 ea536f5 fase 6: infraestructura y seo tecnico
 cefc2f2 fase 5: mejoras en flyers y documentacion
 a4ff2b0 fase 4: seo y performance basica
@@ -337,6 +343,7 @@ a59e242 corrección integrantes
 - **Contenido** (conciertos, programa, integrantes, galería): editar `js/data.js`, no el HTML.
 - **Lógica**: editar `js/app.js`. Mantener los scripts clásicos (sin módulos) para conservar la compatibilidad con `file://`.
 - No agregar imágenes de galería directamente en `index.html`: copiarlas a `images/galeria/` y ejecutar `node scripts/actualizar-galeria.js` (o editar el array `galeria` de `js/data.js` respetando los marcadores).
+- Antes de subir imágenes nuevas, normalizarlas con `python scripts/normalizar-imagenes.py` (máx. 1600 px, JPEG calidad 82).
 - Mantener el idioma español (`lang="es"`) y el tono del contenido.
 - Respetar las variables de color de `:root`; no introducir colores sueltos salvo en flyers (que usan su propia paleta dorada/azul noche).
 - Para alternar el fondo de una sección, usar `.container.section-alt`; no depender de `nth-child`.
