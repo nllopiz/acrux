@@ -14,7 +14,7 @@ html {
 }
 
 body {
-    font-family: 'Montserral', sans-serif;
+    font-family: 'Montserrat', sans-serif;
     margin: 0;
     padding: 0;
     line-height: 1.6;
@@ -312,6 +312,13 @@ section h2 {
     text-align: center;
     margin: 0 3rem;
     font-style: italic;
+}
+
+.concierto-img {
+    display: block;
+    margin: auto;
+    max-width: 100%;
+    height: auto;
 }
 
 .concierto-item .btn-programa {

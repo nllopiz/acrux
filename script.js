@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 titulo: "AVE MARIS STELLA",
                 compositor: "Piotr Janczak",                
                 anio: "2011",
-                nota: "Musicalización coral del antiguo himno latino del mismo nombre, uno de los cantos marianos más importantes de la tradición cristiana. El Ave Maris Stella (Salve, estrella del mar) es un himno compuesto aproximadamente entre los siglos VIII y IX. Durante siglos formó parte de la liturgia de las **Vísperas de las fiestas de la Virgen María**, especialmente en la tradición católica."
+                nota: "Musicalización coral del antiguo himno latino del mismo nombre, uno de los cantos marianos más importantes de la tradición cristiana. El Ave Maris Stella (Salve, estrella del mar) es un himno compuesto aproximadamente entre los siglos VIII y IX. Durante siglos formó parte de la liturgia de las <strong>Vísperas de las fiestas de la Virgen María</strong>, especialmente en la tradición católica."
             },
             {
                 orden: "4",
@@ -163,9 +163,9 @@ document.addEventListener('DOMContentLoaded', () => {
         conciertoDiv.classList.add('concierto-item');
         conciertoDiv.innerHTML = `
             
-            <h3>${proximoConcierto.titulo}</h3>
-            <h4>${proximoConcierto.descripcion}</h4>
-            <p><img width="260px" src="${proximoConcierto.img}" style="display: block; margin: auto"></p>
+            ${proximoConcierto.titulo ? `<h3>${proximoConcierto.titulo}</h3>` : ''}
+            ${proximoConcierto.descripcion ? `<h4>${proximoConcierto.descripcion}</h4>` : ''}
+            <p><img class="concierto-img" width="260" src="${proximoConcierto.img}" alt="Póster del concierto"></p>
             <!--
             <p><strong>Fecha:</strong> ${proximoConcierto.fecha}</p>
             <p><strong>Hora:</strong> ${proximoConcierto.hora}</p>
@@ -291,17 +291,17 @@ document.addEventListener('DOMContentLoaded', () => {
         { nombre: "Victoria Peinetti", cuerda: "Contralto" },
         //
         { nombre: "Bruno Bitar", cuerda: "Tenor" },
-        { nombre: "Critian Zúñiga", cuerda: "Tenor" },        
+        { nombre: "Cristian Zúñiga", cuerda: "Tenor" },
         { nombre: "Emanuel Tuzzi", cuerda: "Tenor" },
         { nombre: "Javier Torres", cuerda: "Tenor" },
         { nombre: "Lucas Martinez", cuerda: "Tenor" },
         { nombre: "Lucio Marinsalda", cuerda: "Tenor" },
         { nombre: "Marcelo Ayos", cuerda: "Tenor" },
         { nombre: "Mariano Arenas", cuerda: "Tenor" },
+        { nombre: "Denis Ozan", cuerda: "Tenor" },
         //
         { nombre: "Agustín Blanc", cuerda: "Bajo" },
         { nombre: "Bruno Schafer", cuerda: "Bajo" },
-        { nombre: "Denis Ozan", cuerda: "Tenor" },
         { nombre: "Facundo Paez", cuerda: "Bajo" },
         { nombre: "Gustavo Longo", cuerda: "Bajo" },
         { nombre: "Kevin Caillet Bois", cuerda: "Bajo" },
@@ -326,6 +326,12 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
             membersGrid.appendChild(memberCard);
         });
+    }
+
+    // --- Año dinámico en el footer ---
+    const yearSpan = document.getElementById('year');
+    if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
     }
 
 });
