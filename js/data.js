@@ -206,6 +206,8 @@ window.ACRUX_DATA = {
     ],
 
     galeria: [
+        // No editar a mano: usar `node scripts/actualizar-galeria.js`
+        // GALERIA_INICIO
         "images/galeria/coro3.jpeg",
         "images/galeria/coro0.jpg",
         "images/galeria/coro1.jpeg",
@@ -229,6 +231,7 @@ window.ACRUX_DATA = {
         "images/galeria/coro19.jpeg",
         "images/galeria/coro20.jpeg",
         "images/galeria/coro21.jpeg",
-        "images/galeria/coro22.jpeg"
+        "images/galeria/coro22.jpeg",
+        // GALERIA_FIN
     ]
 };

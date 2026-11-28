@@ -42,6 +42,8 @@ Web Acrux/
 ├── js/
 │   ├── data.js                 # Datos editables (conciertos, integrantes, galería)
 │   └── app.js                  # Lógica de render e interacción
+├── scripts/
+│   └── actualizar-galeria.js   # Sincroniza images/galeria/ con el array galeria de data.js
 ├── .vscode/
 │   ├── settings.json           # Live Server en puerto 5501
 │   └── launch.json             # Launch de Chrome en http://localhost:5501
@@ -114,7 +116,7 @@ Define `window.ACRUX_DATA` con tres colecciones:
   }
   ```
 - **`integrantes`**: 36 personas con `nombre` y `cuerda`.
-- **`galeria`**: 24 rutas de imágenes en el orden en que se muestran.
+- **`galeria`**: rutas de imágenes en el orden en que se muestran. Se sincroniza con la carpeta `images/galeria/` mediante `node scripts/actualizar-galeria.js` (los marcadores `// GALERIA_INICIO` y `// GALERIA_FIN` delimitan la lista). Conserva el orden existente y agrega al final las imágenes nuevas.
 
 La decisión del usuario (28/11/2026) es mostrar solo el póster y el programa, sin fecha/hora/lugar, hasta que se defina el próximo concierto. Los campos de datos del evento quedaron comentados y `mostrarDatos` en `false`.
 
@@ -334,7 +336,7 @@ a59e242 corrección integrantes
 
 - **Contenido** (conciertos, programa, integrantes, galería): editar `js/data.js`, no el HTML.
 - **Lógica**: editar `js/app.js`. Mantener los scripts clásicos (sin módulos) para conservar la compatibilidad con `file://`.
-- No agregar imágenes de galería directamente en `index.html`: sumarlas al array `galeria` de `js/data.js`.
+- No agregar imágenes de galería directamente en `index.html`: copiarlas a `images/galeria/` y ejecutar `node scripts/actualizar-galeria.js` (o editar el array `galeria` de `js/data.js` respetando los marcadores).
 - Mantener el idioma español (`lang="es"`) y el tono del contenido.
 - Respetar las variables de color de `:root`; no introducir colores sueltos salvo en flyers (que usan su propia paleta dorada/azul noche).
 - Para alternar el fondo de una sección, usar `.container.section-alt`; no depender de `nth-child`.
