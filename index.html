@@ -4,21 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ensamble Vocal Acrux</title>
-    
+    <title>Ensamble Vocal Acrux | Coro de Mendoza</title>
+    <meta name="description" content="Ensamble Vocal Acrux, coro de Mendoza fundado en 2023. Conciertos, programa, integrantes, galería y audiciones.">
+    <meta name="author" content="Ensamble Vocal Acrux">
+    <meta name="theme-color" content="#051118">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Open+Sans:wght@300;400&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:wght@300;400;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
     <header>
-        <nav>
+        <nav aria-label="Navegación principal">
             <div class="logo">ACRUX</div>
             <ul>
                 <li><a href="#inicio">Inicio</a></li>
@@ -31,7 +33,13 @@
         </nav>
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
+        <noscript>
+            <p class="noscript-note">Este sitio usa JavaScript para mostrar los conciertos, los integrantes y la
+                galería. Si preferís no activarlo, escribinos a
+                <a href="mailto:ensamblevocalacrux@gmail.com">ensamblevocalacrux@gmail.com</a>.</p>
+        </noscript>
+
         <section id="inicio" class="hero">
             <div class="hero-content">
                 <h1>ACRUX<br><small><small>ENSAMBLE VOCAL</small></small></h1>
@@ -40,18 +48,16 @@
             </div>
         </section>
 
-        <a id="proxConciertos"></a>
-        <section class="container">
+        <section id="proxConciertos" class="container">
             <h2>Próximos Conciertos</h2>
             <div class="conciertos">
                 <div id="conciertos-list">
                     <p>Cargando conciertos...</p>
                 </div>
             </div>
-
         </section>
 
-        <section id="sobre-nosotros" class="container">
+        <section id="sobre-nosotros" class="container section-alt">
             <h2>Sobre Nosotros</h2>
 
             <div class="about-section">
@@ -71,7 +77,6 @@
                     <h3>Asistente de Dirección</h3>
                     <p class="director-name">Marina Faggian</p>
                     <p>Lic. en Dirección Coral</p>
-                    <p></p>
                 </div>
             </div>
 
@@ -84,14 +89,14 @@
         </section>
         <section id="galeria" class="container">
             <h2>Galería</h2>
-            <div class="carousel-container">
+            <div class="carousel-container" role="region" aria-roledescription="carrusel" aria-label="Galería de fotos">
                 <div class="carousel-slide"></div>
-                <button class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
-                <button class="carousel-btn next" aria-label="Siguiente">&#10095;</button>
+                <button class="carousel-btn prev" type="button" aria-label="Foto anterior">&#10094;</button>
+                <button class="carousel-btn next" type="button" aria-label="Foto siguiente">&#10095;</button>
             </div>
         </section>
 
-        <section id="sumate" class="container">
+        <section id="sumate" class="container section-alt">
             <h2>Sumate al ACRUX</h2>
             <div class="sumate">
                 <div>
