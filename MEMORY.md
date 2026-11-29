@@ -21,11 +21,11 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 - **Fase 4 aplicada (28/11/2026):** SEO y performance básica: metadatos Open Graph/Twitter/JSON-LD, canonical, robots, preload del hero, hero convertido a JPEG optimizado, lazy loading en el póster y `fetchpriority` en la primera imagen de la galería. Commit `a4ff2b0`.
 - **Fase 5 aplicada (28/11/2026):** mejoras en flyers y documentación: metadatos, fuentes consolidadas, fondo responsive, alt descriptivo en el QR y README de variantes. Commit `cefc2f2`.
 - **Fase 6 aplicada (28/11/2026):** infraestructura y SEO técnico: `.gitignore`, `netlify.toml` con headers y cache, `robots.txt`, `sitemap.xml` y favicon SVG. Commit `ea536f5`.
-- **Plan inicial completado:** se aplicaron las 6 fases acordadas. Quedan pendientes los datos del próximo concierto, el apellido de Candelaria, los remotos Git y la optimización de imágenes de galería.
-- Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, 24 slides, 36 integrantes, 4 grupos por cuerda, sticky header y toggle del programa funcionando.
+- **Plan inicial completado:** se aplicaron las 6 fases acordadas. Quedan pendientes los datos del próximo concierto, el apellido de Candelaria y la verificación del deploy en Netlify. La galería y los remotos ya quedaron resueltos.
+- **Remotos corregidos (28/11/2026):** `origin` → `https://github.com/nllopiz/acrux.git`; se eliminó el remoto erróneo `nlllopiz`. Push de `main` realizado (`c530653..6a7c4df`).
+- Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, 25 slides, 36 integrantes, 4 grupos por cuerda, sticky header y toggle del programa funcionando.
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
-- No hay `.gitignore` en el proyecto.
-- No hay `netlify.toml` ni scripts de build: el deploy es estático.
+- `.gitignore` y `netlify.toml` presentes; el deploy es estático (sin build).
 
 ## 3. Estructura de archivos
 
@@ -285,8 +285,9 @@ Diferencias entre variantes:
 - Favicon SVG y su referencia en el head.
 
 **Normalización de imágenes (28/11/2026):**
-- Se agregó `scripts/normalizar-imagenes.py` (Pillow): redimensiona a máx. 1600 px y recomprime como JPEG progresivo calidad 82.
-- Se aplicó a `images/galeria/` e `images/conciertos/`: 30 imágenes, de 12,8 MB a 5,3 MB (≈56 % menos). `coro12.jpeg` pasó de 1600×2843 a 900×1600.
+- Se agregó `scripts/normalizar-imagenes.py` (Pillow): redimensiona a máx. 1600×1600 px y recomprime como JPEG progresivo calidad 82.
+- Se aplicó a `images/galeria/` e `images/conciertos/`: 31 imágenes; el conjunto quedó en ~5,7 MB. `coro12.jpeg` pasó de 1600×2843 a 900×1600.
+- La galería se sincroniza con `node scripts/actualizar-galeria.js`; instrucciones en `GALERIA.md`.
 
 **Pendientes:**
 1. **Concierto:** por decisión del usuario, la sección muestra solo el póster y el programa, sin título/fecha/hora/lugar. Completar cuando se defina el próximo concierto (o cambiar la sección a "Último Concierto" si se quiere mostrar el del 18/10/2026).
@@ -294,17 +295,17 @@ Diferencias entre variantes:
 3. **Flyers duplicados:** el usuario decidió conservar las tres variantes por ahora. Reevaluar más adelante.
 4. **Apellido de Candelaria:** completar en `js/data.js`.
 5. **Órdenes duplicados en obras comentadas:** varias usan `orden: "3"` y `"7"` repetidos; si se reactivan, definir un orden único.
-6. **Remotos Git inconsistentes:** ver §9 (sigue pendiente; no se hizo `push`).
-7. **Ícono de Instagram:** el enlace sigue comentado y se quitó Font Awesome. Si se reactiva, agregar un SVG inline o volver a cargar el CDN.
+6. **Ícono de Instagram:** el enlace sigue comentado y se quitó Font Awesome. Si se reactiva, agregar un SVG inline o volver a cargar el CDN.
+7. **Deploy en Netlify:** verificar que el sitio esté conectado a `nllopiz/acrux` y que el push haya redeployado.
 
 ## 9. Configuración y remotos
 
 - **Desarrollo local:** Live Server en el puerto **5501** (`.vscode/settings.json`) y launch de Chrome apuntando a `http://localhost:5501` (`.vscode/launch.json`). También se puede abrir `index.html` directamente porque los scripts son clásicos.
 - **Remotos Git:**
-  - `acrux` → `https://github.com/nllopiz/acrux.git`
-  - `origin` → `https://github.com/nlllopiz/acrux.git`
-  - ⚠️ Los nombres de usuario difieren (`nllopiz` vs `nlllopiz`). Verificar cuál es el repositorio correcto y eliminar/renombrar el remoto erróneo antes de hacer `push`.
-- **Deploy:** Netlify (URL `ensamblevocalacrux.netlify.app`), sitio estático sin build.
+  - `origin` → `https://github.com/nllopiz/acrux.git` (remoto real).
+  - El remoto erróneo `nlllopiz` fue eliminado.
+  - `main` trackea `origin/main`; push inicial realizado (`c530653..6a7c4df`).
+- **Deploy:** Netlify (URL `ensamblevocalacrux.netlify.app`), sitio estático sin build. Pendiente verificar que esté conectado a `nllopiz/acrux` y que el push haya redeployado.
 
 ## 10. Historial reciente
 
@@ -314,10 +315,21 @@ Diferencias entre variantes:
 **Fase 4 aplicada el 28/11/2026** — commit `a4ff2b0` ("fase 4: seo y performance basica").
 **Fase 5 aplicada el 28/11/2026** — commit `cefc2f2` ("fase 5: mejoras en flyers y documentacion").
 **Fase 6 aplicada el 28/11/2026** — commit `ea536f5` ("fase 6: infraestructura y seo tecnico").
-**Normalización de imágenes (28/11/2026)** — commit `5a2ca1e` + cambios binarios.
+**Galería y remotos (28/11/2026):**
+- `5a2ca1e` — script `scripts/actualizar-galeria.js`.
+- `868717c` — normalización de imágenes (Pillow).
+- `467a736` — `GALERIA.md`.
+- `feb88d0` — `coro23.jpeg` normalizada y agregada.
+- `6a7c4df` — segunda pasada de normalización (máx. 1600×1600).
+- Remoto corregido a `nllopiz/acrux` y push de `main` (`c530653..6a7c4df`).
 
 ```
+6a7c4df chore: segunda pasada de normalizacion (max 1600x1600)
+feb88d0 feat: agrega coro23 a la galeria (normalizada y sincronizada)
+467a736 docs: agrega GALERIA.md con instrucciones de imagenes
+868717c feat: normalizacion de imagenes de galeria y conciertos
 5a2ca1e feat: script para sincronizar la galeria con la carpeta de imagenes
+f53f2e3 docs: actualiza MEMORY.md con las fases 5 y 6
 ea536f5 fase 6: infraestructura y seo tecnico
 cefc2f2 fase 5: mejoras en flyers y documentacion
 a4ff2b0 fase 4: seo y performance basica
