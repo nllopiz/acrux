@@ -1,6 +1,6 @@
 # MEMORY.md — Ensamble Vocal Acrux
 
-> Documentación de contexto del proyecto. Última revisión: **28/11/2026**.
+> Documentación de contexto del proyecto. Última revisión: **29/11/2026**.
 
 ## 1. Resumen
 
@@ -23,6 +23,7 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 - **Fase 6 aplicada (28/11/2026):** infraestructura y SEO técnico: `.gitignore`, `netlify.toml` con headers y cache, `robots.txt`, `sitemap.xml` y favicon SVG. Commit `ea536f5`.
 - **Plan inicial completado:** se aplicaron las 6 fases acordadas. Quedan pendientes los datos del próximo concierto, el apellido de Candelaria y la verificación del deploy en Netlify. La galería y los remotos ya quedaron resueltos.
 - **Remotos corregidos (28/11/2026):** `origin` → `https://github.com/nllopiz/acrux.git`; se eliminó el remoto erróneo `nlllopiz`. Push de `main` realizado (`c530653..6a7c4df`).
+- **Rediseño en paralelo (29/11/2026):** se creó `web-acrux-2/` como sitio autocontenido con estética azul noche, plata y blanco (Italiana + Inter). Ver §12.
 - Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, 25 slides, 36 integrantes, 4 grupos por cuerda, sticky header y toggle del programa funcionando.
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
 - `.gitignore` y `netlify.toml` presentes; el deploy es estático (sin build).
@@ -363,3 +364,16 @@ a59e242 corrección integrantes
 - Evitar reintroducir Font Awesome u Open Sans si no se usan.
 - Los flyers son piezas independientes y no comparten el CSS del sitio principal.
 - Probar los cambios con Live Server en el puerto 5501 y en 320, 390, 768 y 1440 px. También se puede validar el render con Chrome headless (`--dump-dom` y `--screenshot`) o con CDP para emular viewports chicos.
+- Mientras convivan ambas versiones, replicar los cambios de contenido en `web-acrux-2/js/data.js` (o definir una única fuente de datos).
+
+## 12. Rediseño `web-acrux-2`
+
+- **Objetivo:** nueva versión visual del sitio, autocontenida e independiente del sitio actual.
+- **Carpeta:** `web-acrux-2/` (no comparte `js/` ni `images/` con la raíz).
+- **Paleta:** azul noche (`#060F1A`, `#0A1928`, `#0F2438`), plata (`#C7CEDA`) y blanco (`#F7F9FC`); acento acero (`#7FA3C8`).
+- **Tipografía:** Italiana (títulos) + Inter (texto).
+- **Estructura:** `index.html`, `style.css`, `favicon.svg`, `README.md`, `GALERIA.md`, `js/`, `images/` y `scripts/` propios.
+- **Funcionalidad:** conserva conciertos, programa con toggle, carrusel, integrantes por cuerda, formulario, contacto y año dinámico. `js/app.js` y `js/data.js` son copias sin cambios.
+- **Estado:** prototipo con `noindex, nofollow`; no se publicó ni se enlazó desde el sitio actual.
+- **Verificación (29/11/2026):** Chrome/CDP en 320, 390, 768 y 1440 px; sin overflow horizontal, 25 slides, 36 integrantes, 4 cuerdas, toggle del programa, carrusel, autoplay y pausa en hover.
+- **Pendientes:** revisar el diseño, definir si reemplaza al sitio actual, agregar `netlify.toml` propio si se publica standalone y actualizar el contenido duplicado en ambas versiones.
