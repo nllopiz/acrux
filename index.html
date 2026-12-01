@@ -7,7 +7,7 @@
     <title>Ensamble Vocal Acrux | Coro de Mendoza</title>
     <meta name="description" content="Ensamble Vocal Acrux, coro de Mendoza fundado en 2023. Conciertos, programa, integrantes, galería y audiciones.">
     <meta name="author" content="Ensamble Vocal Acrux">
-    <meta name="theme-color" content="#051118">
+    <meta name="theme-color" content="#060F1A">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://ensamblevocalacrux.netlify.app/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -19,13 +19,13 @@
     <meta property="og:url" content="https://ensamblevocalacrux.netlify.app/">
     <meta property="og:locale" content="es_AR">
     <meta property="og:image" content="https://ensamblevocalacrux.netlify.app/images/Estrella1.jpg">
+    <meta property="og:image:alt" content="Cielo nocturno con estrellas, fondo del sitio del Ensamble Vocal Acrux">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Ensamble Vocal Acrux | Coro de Mendoza">
     <meta name="twitter:description" content="Coro de Mendoza fundado en 2023. Conciertos, programa, integrantes, galería y audiciones.">
     <meta name="twitter:image" content="https://ensamblevocalacrux.netlify.app/images/Estrella1.jpg">
-
-    <link rel="preload" as="image" href="images/Estrella1.jpg">
+    <meta name="twitter:image:alt" content="Cielo nocturno con estrellas, fondo del sitio del Ensamble Vocal Acrux">
 
     <script type="application/ld+json">
     {
@@ -37,13 +37,16 @@
         "location": { "@type": "Place", "name": "Mendoza, Argentina" },
         "director": { "@type": "Person", "name": "Ricardo Portillo" },
         "email": "ensamblevocalacrux@gmail.com",
-        "url": "https://ensamblevocalacrux.netlify.app/"
+        "url": "https://ensamblevocalacrux.netlify.app/",
+        "image": "https://ensamblevocalacrux.netlify.app/images/Estrella1.jpg"
     }
     </script>
 
+    <link rel="preload" as="image" href="images/Estrella1.jpg">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Montserrat:wght@300;400;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Italiana&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -51,9 +54,9 @@
 <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <header>
+    <header class="site-header">
         <nav aria-label="Navegación principal">
-            <div class="logo">ACRUX</div>
+            <a class="logo" href="#inicio" aria-label="ACRUX, ir al inicio">ACRUX</a>
             <ul>
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#proxConciertos">Conciertos</a></li>
@@ -74,93 +77,120 @@
 
         <section id="inicio" class="hero">
             <div class="hero-content">
-                <h1>ACRUX<br><small><small>ENSAMBLE VOCAL</small></small></h1>
-                <div class="espacio"></div>
-                <a href="#proxConciertos" class="btn">Próximos Conciertos</a>
-            </div>
-        </section>
-
-        <section id="proxConciertos" class="container">
-            <h2>Próximos Conciertos</h2>
-            <div class="conciertos">
-                <div id="conciertos-list">
-                    <p>Cargando conciertos...</p>
+                <!--<p class="eyebrow">Ensamble Vocal · Mendoza</p>-->
+                <h1>ACRUX</h1>
+                <p class="hero-subtitle">Coro de Mendoza fundado en 2023</p>
+                <div class="hero-actions">
+                    <a href="#proxConciertos" class="btn btn-primary">Próximos conciertos</a>
+                    <a href="#sobre-nosotros" class="btn btn-ghost">Conocenos</a>
                 </div>
             </div>
         </section>
 
-        <section id="sobre-nosotros" class="container section-alt">
-            <h2>Sobre Nosotros</h2>
-
-            <div class="about-section">
-                <p>El Ensamble Vocal Acrux es un grupo coral dedicado a explorar y compartir la belleza de la música
-                    vocal.
-                    Fundado en 2023, nuestro coro se distingue por su
-                    versatilidad en géneros y su búsqueda de la excelencia artística.</p>
-                <p>Nos enorgullece nuestra pasión por el canto y el compromiso de cada integrante para ofrecer
-                    interpretaciones únicas.</p>
-                <p>Nuestro nombre se inspira en la estrella más brillante de la Cruz del Sur, la estrella Acrux o Alphacrux. Faro eterno en el cielo austral que orienta a los viajeros, así es para nosotros el canto que nos guía y sostiene en nuestro viaje de la vida, iluminando cada paso con su fuerza y su belleza.</p>
-                
-                <div class="director-info">
-                    <h3>Director</h3>
-                    <p class="director-name">Ricardo Portillo</p>
-                    <p>Con una vasta experiencia en dirección coral y una profunda comprensión de la música vocal,
-                        nuestro director lidera el Ensamble Vocal Acrux con inspiración y maestría.</p>
-                    <h3>Asistente de Dirección</h3>
-                    <p class="director-name">Marina Faggian</p>
-                    <p>Lic. en Dirección Coral</p>
-                </div>
-            </div>
-
-            <div class="about-section">
-                <h3>Integrantes</h3>
-                <div class="members-grid">
-
+        <section id="proxConciertos" class="section">
+            <div class="container">
+                <header class="section-head">
+                    <!--<p class="eyebrow">01 — Agenda</p>-->
+                    <h2>Próximos Conciertos</h2>
+                </header>
+                <div class="conciertos">
+                    <div id="conciertos-list">
+                        <p>Cargando conciertos...</p>
+                    </div>
                 </div>
             </div>
         </section>
-        <section id="galeria" class="container">
-            <h2>Galería</h2>
-            <div class="carousel-container" role="region" aria-roledescription="carrusel" aria-label="Galería de fotos">
-                <div class="carousel-slide"></div>
-                <button class="carousel-btn prev" type="button" aria-label="Foto anterior">&#10094;</button>
-                <button class="carousel-btn next" type="button" aria-label="Foto siguiente">&#10095;</button>
+
+        <section id="sobre-nosotros" class="section section-alt">
+            <div class="container">
+                <header class="section-head">
+                    <!--<p class="eyebrow">02 — El ensamble</p>-->
+                    <h2>Sobre Nosotros</h2>
+                </header>
+
+                <div class="about-intro">
+                    <p>El Ensamble Vocal Acrux es un grupo coral dedicado a explorar y compartir la belleza de la
+                        música vocal. Fundado en 2023, nuestro coro se distingue por su versatilidad en géneros y su
+                        búsqueda de la excelencia artística.</p>
+                    <p>Nos enorgullece nuestra pasión por el canto y el compromiso de cada integrante para ofrecer
+                        interpretaciones únicas.</p>
+                    <p>Nuestro nombre se inspira en la estrella más brillante de la Cruz del Sur, la estrella Acrux o
+                        Alphacrux. Faro eterno en el cielo austral que orienta a los viajeros, así es para nosotros el
+                        canto que nos guía y sostiene en nuestro viaje de la vida, iluminando cada paso con su fuerza y
+                        su belleza.</p>
+                </div>
+
+                <div class="directors">
+                    <article class="director-card">
+                        <h3>Director</h3>
+                        <p class="director-name">Ricardo Portillo</p>
+                        <p>Con una vasta experiencia en dirección coral y una profunda comprensión de la música vocal,
+                            nuestro director lidera el Ensamble Vocal Acrux con inspiración y maestría.</p>
+                    </article>
+                    <article class="director-card">
+                        <h3>Asistente de Dirección</h3>
+                        <p class="director-name">Marina Faggian</p>
+                        <p>Lic. en Dirección Coral</p>
+                    </article>
+                </div>
+
+                <div class="members-section">
+                    <h3 class="subheading">Integrantes</h3>
+                    <div class="members-grid"></div>
+                </div>
             </div>
         </section>
 
-        <section id="sumate" class="container section-alt">
-            <h2>Sumate al ACRUX</h2>
-            <div class="sumate">
-                <div>
-                    <p>¿Te apasiona cantar y quieres formar parte de nuestro coro? <br> Siempre estamos buscando nuevas
+        <section id="galeria" class="section">
+            <div class="container">
+                <header class="section-head">
+                    <!--<p class="eyebrow">03 — Registros</p>-->
+                    <h2>Galería</h2>
+                </header>
+                <div class="carousel-container" role="region" aria-roledescription="carrusel"
+                    aria-label="Galería de fotos">
+                    <div class="carousel-slide"></div>
+                    <button class="carousel-btn prev" type="button" aria-label="Foto anterior">&#10094;</button>
+                    <button class="carousel-btn next" type="button" aria-label="Foto siguiente">&#10095;</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="sumate" class="section section-alt">
+            <div class="container">
+                <div class="sumate">
+                    <!--<p class="eyebrow">04 — Audiciones</p>-->
+                    <h2>Sumate al ACRUX</h2>
+                    <p>¿Te apasiona cantar y querés formar parte de nuestro coro? Siempre estamos buscando nuevas
                         voces talentosas y comprometidas.</p>
-                    <p>Si estás interesado en unirte al Ensamble Vocal Acrux, por favor, completá con tus datos <strong>el Formulario de
-                        Audiciones</strong>. Pronto nos pondremos en contacto para informarte sobre nuestras audiciones.</p>                    
-                    <a href="https://forms.gle/JcPsyFKEUiJkVZHD8"
-                        target="_blank" rel="noopener noreferrer" class="btn contact-btn">Formulario de
-                        Audiciones</a>
+                    <p>Si estás interesado en unirte al Ensamble Vocal Acrux, por favor, completá con tus datos
+                        <strong>el Formulario de Audiciones</strong>. Pronto nos pondremos en contacto para informarte
+                        sobre nuestras audiciones.</p>
+                    <a href="https://forms.gle/JcPsyFKEUiJkVZHD8" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-primary contact-btn">Formulario de Audiciones</a>
                     <p class="small-text">Serás redirigido a un formulario de Google.</p>
                 </div>
             </div>
-
         </section>
 
-        <section id="contacto" class="container">
-            <h2>Contacto</h2>
-            <div class="contactoContenido">
-                <p>Para consultas, contrataciones o si deseas más información sobre el Ensamble Vocal Acrux, <br>por
-                    favor,
-                    escribinos a <a href="mailto:ensamblevocalacrux@gmail.com">ensamblevocalacrux@gmail.com</a>.</p>
-                <!--
-                <p>Seguinos en <i class="fa-brands fa-square-instagram"></i> <a href="https://www.instagram.com/acrux.mendoza/" target="_blank">Instagram</a></p>
-                -->
+        <section id="contacto" class="section">
+            <div class="container">
+                <div class="contactoContenido">
+                    <!--<p class="eyebrow">05 — Contacto</p>-->
+                    <h2>Contacto</h2>
+                    <p>Para consultas, contrataciones o si deseás más información sobre el Ensamble Vocal Acrux,
+                        escribinos a:</p>
+                    <a class="contact-email" href="mailto:ensamblevocalacrux@gmail.com">ensamblevocalacrux@gmail.com</a>
+                </div>
             </div>
-
         </section>
     </main>
 
-    <footer>
-        <p>© <span id="year">2026</span> Ensamble Vocal Acrux <br>Todos los derechos reservados</p>
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-logo">ACRUX</p>
+            <p>© <span id="year">2026</span> Ensamble Vocal Acrux. Todos los derechos reservados.</p>
+        </div>
     </footer>
 
     <script src="js/data.js"></script>

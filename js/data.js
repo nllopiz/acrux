@@ -11,7 +11,7 @@ window.ACRUX_DATA = {
             mostrarDatos: false, // Fase 1: por ahora solo se muestra el póster
             titulo: "",
             descripcion: "",
-            img: "images/conciertos/EmocionesCompartidas-2026-10-19.jpeg",
+            img: "images/conciertos/flyerConciertoCierre2026.jpeg",
             /*
             fecha: "Domingo 18 de Octubre 2026",
             hora: "20:45",
@@ -150,7 +150,7 @@ window.ACRUX_DATA = {
                     titulo: "AVE MARIS STELLA",
                     compositor: "Piotr Janczak",
                     anio: "2011",
-                    nota: "Musicalización coral del antiguo himno latino del mismo nombre, uno de los cantos marianos más importantes de la tradición cristiana. El Ave Maris Stella (Salve, estrella del mar) es un himno compuesto aproximadamente entre los siglos VIII y IX. Durante siglos formó parte de la liturgia de las <strong>Vísperas de las fiestas de la Virgen María</strong>, especialmente en la tradición católica."
+                    nota: "Musicalización coral del antiguo himno latino del mismo nombre, uno de los cantos marianos más importantes de la tradición cristiana. El Ave Maris Stella (Salve, estrella del mar) es un himno compuesto aproximadamente entre los siglos VIII y IX. Durante siglos formó parte de la liturgia de las Vísperas de las fiestas de la Virgen María, especialmente en la tradición católica."
                 },
                 {
                     orden: "4",
@@ -165,7 +165,7 @@ window.ACRUX_DATA = {
 
     integrantes: [
         { nombre: "Ángela Cano", cuerda: "Soprano" },
-        { nombre: "Candelaria", cuerda: "Contralto" },
+        { nombre: "Candelaria Vargas", cuerda: "Soprano" },
         { nombre: "Gianna Hoheb", cuerda: "Soprano" },
         { nombre: "Marcia Sanchez", cuerda: "Soprano" },
         { nombre: "Maria Ines Cabrera", cuerda: "Soprano" },
