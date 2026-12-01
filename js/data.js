@@ -174,7 +174,7 @@ window.ACRUX_DATA = {
         { nombre: "Rocío Pascual", cuerda: "Soprano" },
         { nombre: "Romina Lombardo", cuerda: "Soprano" },
         { nombre: "Valeria Valdivieso", cuerda: "Soprano" },
-        //
+        //        
         { nombre: "Claudia Corvalán", cuerda: "Contralto" },
         { nombre: "Florencia Adam", cuerda: "Contralto" },
         { nombre: "Jesuana Guerra", cuerda: "Contralto" },
