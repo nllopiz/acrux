@@ -70,7 +70,7 @@ Los scripts son clásicos (`<script src="...">`), así que también funcionan co
 
 Todo el contenido editable vive en `js/data.js`:
 
-- **`conciertos`**: póster, título, descripción, fecha, hora, lugar, dirección, entrada y programa. El campo `activo` decide qué conciertos se muestran; `mostrarDatos` controla si se muestran los datos del evento. El concierto activo usa `images/conciertos/flyerConciertoCierre2026.jpeg`.
+- **`conciertos`**: póster, título, descripción, fecha, hora, lugar, dirección, entrada y programa. El campo `activo` decide qué conciertos se muestran; `mostrarDatos` controla si se muestran los datos del evento. El concierto activo es "Cierre de Temporada 2026" (4/12, 21:00, Sala Elina Alba) y usa `images/conciertos/flyerConciertoCierre2026.jpeg`.
 - **`integrantes`**: nombre y cuerda (`Soprano`, `Contralto`, `Tenor`, `Bajo`).
 - **`galeria`**: rutas de las imágenes. No se edita a mano: se sincroniza con `scripts/actualizar-galeria.js`.
 
@@ -96,6 +96,8 @@ La versión actual y la archivada se verificaron con Chrome/CDP en 320, 390, 768
 - Navegación, flechas del carrusel y autoplay operativos.
 - Sin overflow horizontal.
 - Sin imágenes rotas; el póster nuevo carga correctamente.
+- Subtítulo del hero: 2 líneas a 320 px y 1 línea desde 390 px, sin overflow.
+- Producción (Netlify): subtítulo, datos del concierto y póster verificados el 02/12/2026.
 
 ## Versión anterior
 
@@ -105,8 +107,6 @@ Si se actualiza contenido en el sitio actual, no se replica automáticamente en 
 
 ## Pendientes
 
-- Verificar el deploy en Netlify (postergado); `netlify.toml` publica `.` e incluye `web-acrux-0/`, que queda no indexado por header.
-- Definir el próximo concierto y completar sus datos.
-- Completar el apellido de Candelaria en `js/data.js`.
+- Evaluar si conviene excluir `web-acrux-0/` de la publicación de Netlify (hoy queda no indexado por header).
 - Decidir si se agrega un lightbox a la galería.
 - Evaluar WebP/AVIF y `srcset` para reducir el peso de las imágenes.

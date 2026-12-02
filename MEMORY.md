@@ -1,6 +1,6 @@
 # MEMORY.md — Ensamble Vocal Acrux
 
-> Documentación de contexto del proyecto. Última revisión: **01/12/2026**.
+> Documentación de contexto del proyecto. Última revisión: **02/12/2026**.
 
 ## 1. Resumen
 
@@ -21,12 +21,13 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 - **Fase 4 aplicada (28/11/2026):** SEO y performance básica: metadatos Open Graph/Twitter/JSON-LD, canonical, robots, preload del hero, hero convertido a JPEG optimizado, lazy loading en el póster y `fetchpriority` en la primera imagen de la galería. Commit `a4ff2b0`.
 - **Fase 5 aplicada (28/11/2026):** mejoras en flyers y documentación: metadatos, fuentes consolidadas, fondo responsive, alt descriptivo en el QR y README de variantes. Commit `cefc2f2`.
 - **Fase 6 aplicada (28/11/2026):** infraestructura y SEO técnico: `.gitignore`, `netlify.toml` con headers y cache, `robots.txt`, `sitemap.xml` y favicon SVG. Commit `ea536f5`.
-- **Plan inicial completado:** se aplicaron las 6 fases acordadas. Quedan pendientes los datos del próximo concierto, el apellido de Candelaria y la verificación del deploy en Netlify. La galería y los remotos ya quedaron resueltos.
+- **Plan inicial completado:** se aplicaron las 6 fases acordadas. Los datos del próximo concierto, el apellido de Candelaria y la verificación del deploy en Netlify quedaron resueltos. La galería y los remotos ya estaban resueltos.
 - **Remotos corregidos (28/11/2026):** `origin` → `https://github.com/nllopiz/acrux.git`; se eliminó el remoto erróneo `nlllopiz`. Push de `main` realizado (`c530653..6a7c4df`).
 - **Mudanza (01/12/2026):** el rediseño pasó de `web-acrux-2/` a la raíz y el sitio anterior se archivó completo en `web-acrux-0/`. La raíz es ahora el sitio actual; la versión anterior no se enlaza. Ver §12.
 - **SEO (01/12/2026):** la raíz pasó a `index, follow` con canonical, Open Graph, Twitter Card y JSON-LD (`MusicGroup`); `web-acrux-0/` quedó `noindex` con meta y `X-Robots-Tag` en `netlify.toml`.
-- **Estado Git:** la mudanza, el póster nuevo y la documentación están sin commitear.
-- Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, 25 slides, 36 integrantes, 4 grupos por cuerda, sticky header, toggle del programa y póster nuevo cargando. La versión archivada también se verificó y conserva sus recursos.
+- **Estado Git (02/12/2026):** commit `675e97c` con el subtítulo al doble y los datos del concierto de cierre; pusheado a `origin/main` y desplegado en Netlify.
+- **Contenido publicado (02/12/2026):** hero con subtítulo "ENSAMBLE VOCAL" a `clamp(1.7rem, 3.6vw, 2.1rem)`; sección Conciertos con "Cierre de Temporada 2026" (viernes 4 de diciembre, 21:00, Sala Elina Alba, entrada libre y gratuita).
+- Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, subtítulo en 2 líneas a 320 px y 1 línea desde 390 px, 25 slides, 36 integrantes, 4 grupos por cuerda, sticky header, toggle del programa y póster nuevo cargando. La versión archivada también se verificó y conserva sus recursos.
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
 - `.gitignore` restaurado en la raíz; `netlify.toml` sigue publicando `.` y el deploy es estático (sin build).
 
@@ -81,7 +82,7 @@ La página incluye un **skip link** ("Saltar al contenido") y un bloque `<noscri
 Secciones dentro de `<main>`:
 
 1. **Header sticky** con logo "ACRUX" y navegación: Inicio, Conciertos, Nosotros, Galería, Sumate, Contacto. Los enlaces usan anclas internas y el `<nav>` tiene `aria-label="Navegación principal"`.
-2. **Hero** (`#inicio`): fondo `images/Estrella1.jpg` con overlay azul noche; título "ACRUX", subtítulo "Coro de Mendoza fundado en 2023" y botones "Próximos conciertos" y "Conocenos". El hero se precarga con `<link rel="preload">`.
+2. **Hero** (`#inicio`): fondo `images/Estrella1.jpg` con overlay azul noche; título "ACRUX", subtítulo "ENSAMBLE VOCAL" y botones "Próximos conciertos" y "Conocenos". El hero se precarga con `<link rel="preload">`.
 3. **Próximos Conciertos** (`#proxConciertos`): la sección tiene el id directamente (se eliminó el ancla vacía) y el contenedor `#conciertos-list` se llena desde `js/app.js` con los datos de `js/data.js`.
 4. **Sobre Nosotros** (`#sobre-nosotros`, con `.section-alt`): historia del coro (nombre inspirado en Alpha Crucis), director y asistente, y grilla `.members-grid` generada por JS.
 5. **Galería** (`#galeria`): carrusel con 25 imágenes. El HTML solo contiene `.carousel-slide` vacío; las imágenes se generan desde el array `galeria` de `js/data.js`. El carrusel es una región accesible (`role="region"`, `aria-roledescription="carrusel"`, `aria-label="Galería de fotos"`) y los botones tienen `type="button"` y etiquetas descriptivas.
@@ -113,20 +114,24 @@ Define `window.ACRUX_DATA` con tres colecciones:
 - **`conciertos`**: array de conciertos. Actualmente hay uno activo:
   ```js
   {
-      id: "emociones-compartidas",
+      id: 1,
       activo: true,
-      mostrarDatos: false, // Fase 1: por ahora solo se muestra el póster
-      titulo: "",
+      mostrarDatos: true, // Muestra fecha, hora, lugar, dirección y entrada
+      titulo: "Cierre de Temporada 2026",
       descripcion: "",
       img: "images/conciertos/flyerConciertoCierre2026.jpeg",
-      // fecha, hora, lugar, direccion y entrada comentados
+      fecha: "Viernes 04 de Diciembre 2026",
+      hora: "21:00",
+      lugar: "Sala Elina Alba",
+      direccion: "España y Gutiérrez, Ciudad de Mendoza",
+      entrada: "Libre y gratuita",
       programa: [ ... ]
   }
   ```
 - **`integrantes`**: 36 personas con `nombre` y `cuerda`.
 - **`galeria`**: rutas de imágenes en el orden en que se muestran. Se sincroniza con la carpeta `images/galeria/` mediante `node scripts/actualizar-galeria.js` (los marcadores `// GALERIA_INICIO` y `// GALERIA_FIN` delimitan la lista). Conserva el orden existente y agrega al final las imágenes nuevas.
 
-La decisión del usuario (28/11/2026) es mostrar solo el póster y el programa, sin fecha/hora/lugar, hasta que se defina el próximo concierto. Los campos de datos del evento quedaron comentados y `mostrarDatos` en `false`. El `id` se conserva por compatibilidad aunque el póster activo sea el del cierre 2026.
+El concierto de cierre se publicó el 02/12/2026 con `mostrarDatos: true`; la sección muestra el póster, los datos del evento y el programa completo (10 obras). El `id` numérico se usa para los `aria-controls` del toggle del programa.
 
 ### 5.2 `js/app.js`
 
@@ -167,12 +172,12 @@ IIFE con `'use strict'` que lee `window.ACRUX_DATA` y ejecuta todo al `DOMConten
 
 ### 5.4 Integrantes (36)
 
-- **Sopranos (9):** Ángela Cano, Gianna Hoheb, Marcia Sanchez, Maria Ines Cabrera, Marina Faggian, Mercedes Bosch, Rocío Pascual, Romina Lombardo, Valeria Valdivieso.
-- **Contraltos (10):** Candelaria, Claudia Corvalán, Florencia Adam, Jesuana Guerra, Jimena Moyano, Lourdes Céspedes, María Fernanda Lavenia, Marianela Severino, Valeria Echenique, Victoria Peinetti.
+- **Sopranos (10):** Ángela Cano, Candelaria Vargas, Gianna Hoheb, Marcia Sanchez, Maria Ines Cabrera, Marina Faggian, Mercedes Bosch, Rocío Pascual, Romina Lombardo, Valeria Valdivieso.
+- **Contraltos (9):** Claudia Corvalán, Florencia Adam, Jesuana Guerra, Jimena Moyano, Lourdes Céspedes, María Fernanda Lavenia, Marianela Severino, Valeria Echenique, Victoria Peinetti.
 - **Tenores (9):** Bruno Bitar, Cristian Zúñiga, Emanuel Tuzzi, Javier Torres, Lucas Martinez, Lucio Marinsalda, Marcelo Ayos, Mariano Arenas, Denis Ozan.
 - **Bajos (8):** Agustín Blanc, Bruno Schafer, Facundo Paez, Gustavo Longo, Kevin Caillet Bois, Matías Corvalán, Norberto Llopiz, Pablo Vergara.
 
-Datos corregidos en la Fase 1: "Critian" → "Cristian" y Denis Ozan se movió al bloque de tenores (su cuerda declarada). Queda pendiente el apellido de "Candelaria".
+Datos corregidos en la Fase 1: "Critian" → "Cristian" y Denis Ozan se movió al bloque de tenores (su cuerda declarada). El apellido de Candelaria ("Vargas") se completó y quedó en el grupo de sopranos.
 
 ## 6. Estilos (`style.css`)
 
@@ -196,6 +201,7 @@ Variables principales en `:root`:
 - `--ancho: 1120px`; contenedor `min(1120px, 100% - 48px)`, y `100% - 32px` en móvil.
 - Header sticky con `backdrop-filter`, borde inferior y navegación en mayúsculas; a 860 px pasa a dos filas.
 - Hero de `100svh` con imagen `Estrella1.jpg`, overlays y botones primario/ghost.
+- Subtítulo del hero: `clamp(1.7rem, 3.6vw, 2.1rem)`, mayúsculas y `letter-spacing: 0.32em`; a 320 px ocupa 2 líneas y desde 390 px entra en 1 línea.
 - Secciones `.section` con espaciado fluido; `.section-alt` para Nosotros y Sumate.
 - Directores en 2 columnas (1 en móvil); integrantes con `auto-fill, minmax(170px, 1fr)` y 2 columnas a 640 px.
 - Carrusel con `height: clamp(260px, 56vw, 580px)`, `object-fit: cover`, botones circulares y transición de 620 ms.
@@ -208,8 +214,8 @@ Variables principales en `:root`:
 
 ### 7.1 Póster del concierto activo
 
-- `images/conciertos/flyerConciertoCierre2026.jpeg` (1081×1351, ~374 KB) es el póster que muestra la sección Conciertos.
-- `js/data.js` lo referencia con `mostrarDatos: false`: solo se muestran la imagen y el programa.
+- `images/conciertos/flyerConciertoCierre2026.jpeg` (1081×1351, ~374 KB) es el póster del concierto de cierre.
+- `js/data.js` lo referencia con `mostrarDatos: true`: se muestran el título, la fecha (viernes 4 de diciembre de 2026, 21:00), el lugar (Sala Elina Alba), la dirección (España y Gutiérrez, Ciudad de Mendoza), la entrada libre y gratuita y el programa.
 - Reemplazó al póster `EmocionesCompartidas-2026-10-19.jpeg`, que quedó archivado en `web-acrux-0/images/conciertos/`.
 
 ### 7.2 Material archivado en `web-acrux-0/`
@@ -285,15 +291,18 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
 - Se aplicó a `images/galeria/` e `images/conciertos/`: 31 imágenes; el conjunto quedó en ~5,7 MB. `coro12.jpeg` pasó de 1600×2843 a 900×1600.
 - La galería se sincroniza con `node scripts/actualizar-galeria.js`; instrucciones en `GALERIA.md`.
 
+**Resueltos (02/12/2026):**
+- **Concierto:** la sección muestra el póster, el título, la fecha/hora/lugar/dirección/entrada y el programa del Cierre de Temporada 2026 (4/12, Sala Elina Alba).
+- **Apellido de Candelaria:** "Candelaria Vargas", en sopranos.
+- **Subtítulo del hero:** "ENSAMBLE VOCAL" al doble de tamaño (`clamp(1.7rem, 3.6vw, 2.1rem)`).
+- **Commit:** `675e97c` con el subtítulo y los datos del concierto, pusheado y verificado en Netlify.
+
 **Pendientes:**
-1. **Netlify:** `netlify.toml` publica `.`, así que también publica `web-acrux-0/`, que ya se marca noindex por header. Verificar el deploy (postergado) y si conviene excluir el archivo de la publicación.
-2. **Concierto:** la sección muestra solo el póster nuevo (`flyerConciertoCierre2026.jpeg`) y el programa, sin título/fecha/hora/lugar. Completar cuando se defina el próximo concierto.
-3. **Apellido de Candelaria:** completar en `js/data.js`.
-4. **Horario del flyer archivado:** el HTML del 5/7/2026 indica 20:00 hs y el póster 21:00 hs. Resolver solo si se reutiliza ese material.
-5. **Órdenes duplicados en obras comentadas:** varias usan `orden: "3"` y `"7"` repetidos; si se reactivan, definir un orden único.
-6. **Ícono de Instagram:** el enlace sigue comentado. Si se reactiva, agregar un SVG inline.
-7. **Flyers duplicados:** las tres variantes quedaron en `web-acrux-0/flyers/`. Reevaluar si se conserva el archivo.
-8. **Commit de la mudanza:** aún sin commitear. El póster `flyerConciertoCierre2026.jpeg` es imprescindible: sin él, el concierto activo queda roto al publicar.
+1. **Netlify:** `netlify.toml` publica `.`, así que también publica `web-acrux-0/`, que se marca noindex por header. Evaluar si conviene excluir el archivo de la publicación.
+2. **Horario del flyer archivado:** el HTML del 5/7/2026 indica 20:00 hs y el póster 21:00 hs. Resolver solo si se reutiliza ese material.
+3. **Órdenes duplicados en obras comentadas:** varias usan `orden: "3"` y `"7"` repetidos; si se reactivan, definir un orden único.
+4. **Ícono de Instagram:** el enlace sigue comentado. Si se reactiva, agregar un SVG inline.
+5. **Flyers duplicados:** las tres variantes quedaron en `web-acrux-0/flyers/`. Reevaluar si se conserva el archivo.
 
 ## 9. Configuración y remotos
 
@@ -302,7 +311,7 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
   - `origin` → `https://github.com/nllopiz/acrux.git` (remoto real).
   - El remoto erróneo `nlllopiz` fue eliminado.
   - `main` trackea `origin/main`; push inicial realizado (`c530653..6a7c4df`).
-- **Deploy:** Netlify (URL `ensamblevocalacrux.netlify.app`), sitio estático sin build. `netlify.toml` publica `.` e incluye `web-acrux-0/` (noindex por `X-Robots-Tag`); falta verificar que esté conectado a `nllopiz/acrux`, que el push redeploye y si conviene excluir el archivo de la publicación.
+- **Deploy:** Netlify (URL `ensamblevocalacrux.netlify.app`), sitio estático sin build. `netlify.toml` publica `.` e incluye `web-acrux-0/` (noindex por `X-Robots-Tag`). Verificado el 02/12/2026: el push a `main` redeploya y producción sirve el subtítulo y el concierto actualizados.
 
 ## 10. Historial reciente
 
@@ -312,7 +321,8 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
 **Fase 4 aplicada el 28/11/2026** — commit `a4ff2b0` ("fase 4: seo y performance basica").
 **Fase 5 aplicada el 28/11/2026** — commit `cefc2f2` ("fase 5: mejoras en flyers y documentacion").
 **Fase 6 aplicada el 28/11/2026** — commit `ea536f5` ("fase 6: infraestructura y seo tecnico").
-**Mudanza a la raíz (01/12/2026)** — el rediseño pasó a la raíz y el sitio anterior a `web-acrux-0/`; documentación actualizada, SEO de la raíz y verificación de ambos sitios. Sin commit al 01/12/2026.
+**Mudanza a la raíz (01/12/2026)** — el rediseño pasó a la raíz y el sitio anterior a `web-acrux-0/`; documentación actualizada, SEO de la raíz y verificación de ambos sitios. Commit `ddbe977`.
+**Contenido (02/12/2026)** — subtítulo "ENSAMBLE VOCAL" al doble y datos del Cierre de Temporada 2026; commit `675e97c`.
 **Galería y remotos (28/11/2026):**
 - `5a2ca1e` — script `scripts/actualizar-galeria.js`.
 - `868717c` — normalización de imágenes (Pillow).
@@ -322,6 +332,9 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
 - Remoto corregido a `nllopiz/acrux` y push de `main` (`c530653..6a7c4df`).
 
 ```
+675e97c contenido: subtitulo al doble y datos del concierto de cierre
+b3c7111 datos
+ddbe977 mudanza: sitio nuevo en la raiz, archivo web-acrux-0 y seo
 6a7c4df chore: segunda pasada de normalizacion (max 1600x1600)
 feb88d0 feat: agrega coro23 a la galeria (normalizada y sincronizada)
 467a736 docs: agrega GALERIA.md con instrucciones de imagenes
@@ -376,4 +389,4 @@ a59e242 corrección integrantes
 - **Relación entre versiones:** son autocontenidas y no se enlazan entre sí. Cambiar una no modifica la otra.
 - **Estado:** la raíz es `index, follow` y tiene canonical, Open Graph, Twitter Card y JSON-LD (`MusicGroup`); `robots.txt` y `sitemap.xml` apuntan a la URL publicada. `web-acrux-0/` es `noindex` por meta y por `X-Robots-Tag`; `netlify.toml` publica `.` e incluye el archivo.
 - **Verificación (01/12/2026):** Chrome/CDP en 320, 390, 768 y 1440 px para ambos sitios; sin overflow horizontal, 25 slides, 36 integrantes, 4 cuerdas, toggle de 10 obras, carrusel, autoplay y pausa en hover. El póster nuevo (`flyerConciertoCierre2026.jpeg`, 1081×1351, ~374 KB) carga sin errores; no hay imágenes rotas.
-- **Pendientes:** verificar Netlify y commitear la mudanza junto con el póster nuevo.
+- **Estado (02/12/2026):** mudanza commiteada (`ddbe977`) y Netlify verificado; el póster nuevo queda publicado en la sección Conciertos.
