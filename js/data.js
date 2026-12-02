@@ -6,19 +6,18 @@
 window.ACRUX_DATA = {
     conciertos: [
         {
-            id: "emociones-compartidas",
+            id: 1,
             activo: true,
-            mostrarDatos: false, // Fase 1: por ahora solo se muestra el póster
-            titulo: "",
+            mostrarDatos: true, // Muestra fecha, hora, lugar, dirección y entrada
+            titulo: "Cierre de Temporada 2026",
             descripcion: "",
             img: "images/conciertos/flyerConciertoCierre2026.jpeg",
-            /*
-            fecha: "Domingo 18 de Octubre 2026",
-            hora: "20:45",
-            lugar: "Parroquia Ntra. Sra. del Carmen",
-            direccion: "Paso de los Andes 1998, Godoy Cruz",
-            entrada: "Colaboración de Azúcar para el Hogar Don Orione",
-            */
+            fecha: "Viernes 04 de Diciembre 2026",
+            hora: "21:00",
+            lugar: "Sala Elina Alba",
+            direccion: "España y Gutiérrez, Ciudad de Mendoza",
+            entrada: "Libre y gratuita",
+
             programa: [
                 {
                     orden: "2",
