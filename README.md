@@ -71,6 +71,7 @@ Los scripts son clásicos (`<script src="...">`), así que también funcionan co
 Todo el contenido editable vive en `js/data.js`:
 
 - **`conciertos`**: póster, título, descripción, fecha, hora, lugar, dirección, entrada y programa. El campo `activo` decide qué conciertos se muestran; `mostrarDatos` controla si se muestran los datos del evento. El concierto activo es "Cierre de Temporada 2026" (4/12, 21:00, Sala Elina Alba) y usa `images/conciertos/flyerConciertoCierre2026.jpeg`.
+- **`programa`**: cada obra tiene `activo: true` o `false`. Las obras con `activo: false` quedan guardadas en `data.js` pero no se muestran; no hace falta comentarlas ni borrarlas. Al activar una obra sin `orden`, asignarle uno.
 - **`integrantes`**: nombre y cuerda (`Soprano`, `Contralto`, `Tenor`, `Bajo`).
 - **`galeria`**: rutas de las imágenes. No se edita a mano: se sincroniza con `scripts/actualizar-galeria.js`.
 
@@ -92,7 +93,7 @@ La versión actual y la archivada se verificaron con Chrome/CDP en 320, 390, 768
 
 - 25 imágenes en el carrusel.
 - 36 integrantes en 4 cuerdas.
-- Toggle del programa con 10 obras.
+- Toggle del programa con 10 obras activas (18 en datos, 8 con `activo: false`).
 - Navegación, flechas del carrusel y autoplay operativos.
 - Sin overflow horizontal.
 - Sin imágenes rotas; el póster nuevo carga correctamente.

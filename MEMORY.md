@@ -1,6 +1,6 @@
 # MEMORY.md — Ensamble Vocal Acrux
 
-> Documentación de contexto del proyecto. Última revisión: **02/12/2026**.
+> Documentación de contexto del proyecto. Última revisión: **03/12/2026**.
 
 ## 1. Resumen
 
@@ -27,6 +27,7 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 - **SEO (01/12/2026):** la raíz pasó a `index, follow` con canonical, Open Graph, Twitter Card y JSON-LD (`MusicGroup`); `web-acrux-0/` quedó `noindex` con meta y `X-Robots-Tag` en `netlify.toml`.
 - **Estado Git (02/12/2026):** commit `675e97c` con el subtítulo al doble y los datos del concierto de cierre; pusheado a `origin/main` y desplegado en Netlify.
 - **Contenido publicado (02/12/2026):** hero con subtítulo "ENSAMBLE VOCAL" a `clamp(1.7rem, 3.6vw, 2.1rem)`; sección Conciertos con "Cierre de Temporada 2026" (viernes 4 de diciembre, 21:00, Sala Elina Alba, entrada libre y gratuita).
+- **Programa editable (03/12/2026):** cada obra de `js/data.js` tiene `activo: true/false`; `js/app.js` filtra las inactivas. Las 8 obras que estaban comentadas ahora quedan en el array con `activo: false`. Commit `8d9c816`.
 - Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, subtítulo en 2 líneas a 320 px y 1 línea desde 390 px, 25 slides, 36 integrantes, 4 grupos por cuerda, sticky header, toggle del programa y póster nuevo cargando. La versión archivada también se verificó y conserva sus recursos.
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
 - `.gitignore` restaurado en la raíz; `netlify.toml` sigue publicando `.` y el deploy es estático (sin build).
@@ -133,11 +134,13 @@ Define `window.ACRUX_DATA` con tres colecciones:
 
 El concierto de cierre se publicó el 02/12/2026 con `mostrarDatos: true`; la sección muestra el póster, los datos del evento y el programa completo (10 obras). El `id` numérico se usa para los `aria-controls` del toggle del programa.
 
+Cada obra del `programa` tiene un campo booleano `activo`: las obras con `activo: false` quedan guardadas en el archivo pero no se renderizan. `js/app.js` filtra antes de ordenar por `orden`. Para sacar una obra del programa alcanza con poner `activo: false`; no hace falta comentar el objeto.
+
 ### 5.2 `js/app.js`
 
 IIFE con `'use strict'` que lee `window.ACRUX_DATA` y ejecuta todo al `DOMContentLoaded`.
 
-- **`renderConciertos()`**: filtra los conciertos con `activo: true` (o usa todos si ninguno está activo), genera una `.concierto-item` por concierto y muestra un mensaje si no hay datos. Ordena el programa con `Number(a.orden) - Number(b.orden)`.
+- **`renderConciertos()`**: filtra los conciertos con `activo: true` (o usa todos si ninguno está activo), genera una `.concierto-item` por concierto y muestra un mensaje si no hay datos. Filtra las obras con `activo: false` y ordena el programa con `Number(a.orden) - Number(b.orden)`.
 - **`renderObra(obra)`**: arma cada `<li>` con los campos opcionales (compositor, letra, arreglo, género, año, etc.) y la nota.
 - **`renderDatosConcierto(concierto)`**: solo renderiza fecha/hora/lugar/dirección/entrada si `mostrarDatos` es `true`.
 - **Toggle del programa**: el botón alterna la clase `.is-open` en `.programa-detail`, actualiza `aria-expanded` y cambia el texto entre "Ver Programa" y "Ocultar Programa".
@@ -168,7 +171,9 @@ IIFE con `'use strict'` que lee `window.ACRUX_DATA` y ejecuta todo al `DOMConten
 | 9 | DIES IRAE | Michael John Trotta, texto tradicional (2020) |
 | 10 | SWING LOW, SWEET CHARIOT | Spiritual, arreglo David L. Brunner (1994) |
 
-**Obras comentadas (8):** ALLELUIA (Fredrik Sixten), O NATA LUX (Morten Lauridsen), EARTH SONG (Frank Ticheli), SIXTEEN TONS (Merle Travis / Kirby Shaw), LA MORENA (Julio Morales), BALDOSA FLOJA (versión coral Rolando Budini), TE QUIERO (Benedetti / Favero / Cangiano) y SAMBA LANDÓ (Manns / Salinas / Seves, arreglo Joaquín Martínez Dávila).
+El array contiene 18 obras: 10 activas y 8 inactivas.
+
+**Obras inactivas (8, `activo: false`):** ALLELUIA (Fredrik Sixten), O NATA LUX (Morten Lauridsen), EARTH SONG (Frank Ticheli), SIXTEEN TONS (Merle Travis / Kirby Shaw), LA MORENA (Julio Morales), BALDOSA FLOJA (versión coral Rolando Budini), TE QUIERO (Benedetti / Favero / Cangiano) y SAMBA LANDÓ (Manns / Salinas / Seves, arreglo Joaquín Martínez Dávila).
 
 ### 5.4 Integrantes (36)
 
@@ -300,7 +305,7 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
 **Pendientes:**
 1. **Netlify:** `netlify.toml` publica `.`, así que también publica `web-acrux-0/`, que se marca noindex por header. Evaluar si conviene excluir el archivo de la publicación.
 2. **Horario del flyer archivado:** el HTML del 5/7/2026 indica 20:00 hs y el póster 21:00 hs. Resolver solo si se reutiliza ese material.
-3. **Órdenes duplicados en obras comentadas:** varias usan `orden: "3"` y `"7"` repetidos; si se reactivan, definir un orden único.
+3. **Órdenes de obras inactivas:** varias comparten `orden: "3"` y `"7"`; además, BALDOSA FLOJA, TE QUIERO y SAMBA LANDÓ no tienen `orden`. Al activarlas, definir un orden único.
 4. **Ícono de Instagram:** el enlace sigue comentado. Si se reactiva, agregar un SVG inline.
 5. **Flyers duplicados:** las tres variantes quedaron en `web-acrux-0/flyers/`. Reevaluar si se conserva el archivo.
 
@@ -323,6 +328,7 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
 **Fase 6 aplicada el 28/11/2026** — commit `ea536f5` ("fase 6: infraestructura y seo tecnico").
 **Mudanza a la raíz (01/12/2026)** — el rediseño pasó a la raíz y el sitio anterior a `web-acrux-0/`; documentación actualizada, SEO de la raíz y verificación de ambos sitios. Commit `ddbe977`.
 **Contenido (02/12/2026)** — subtítulo "ENSAMBLE VOCAL" al doble y datos del Cierre de Temporada 2026; commit `675e97c`.
+**Programa editable (03/12/2026)** — campo `activo` por obra y filtro en `js/app.js`; commit `8d9c816`.
 **Galería y remotos (28/11/2026):**
 - `5a2ca1e` — script `scripts/actualizar-galeria.js`.
 - `868717c` — normalización de imágenes (Pillow).
@@ -332,6 +338,9 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
 - Remoto corregido a `nllopiz/acrux` y push de `main` (`c530653..6a7c4df`).
 
 ```
+8d9c816 programa: agrega activo por obra y filtra las inactivas
+6c23828 seo: actualiza lastmod del sitemap
+07cfaed docs: actualiza MEMORY y README con el concierto y el subtitulo
 675e97c contenido: subtitulo al doble y datos del concierto de cierre
 b3c7111 datos
 ddbe977 mudanza: sitio nuevo en la raiz, archivo web-acrux-0 y seo
@@ -365,6 +374,7 @@ a59e242 corrección integrantes
 
 - **Sitio actual:** la raíz del repositorio. **Archivo:** `web-acrux-0/`, completo y autocontenido.
 - **Contenido** (conciertos, programa, integrantes, galería): editar `js/data.js`, no el HTML.
+- **Programa:** para sacar una obra del programa, poner `activo: false` en su objeto; para incluirla, `activo: true`. No comentar ni borrar el objeto. Si la obra no tiene `orden`, asignarlo al activarla.
 - **Lógica**: editar `js/app.js`. Mantener los scripts clásicos (sin módulos) para conservar la compatibilidad con `file://`.
 - No agregar imágenes de galería directamente en `index.html`: copiarlas a `images/galeria/` y ejecutar `node scripts/actualizar-galeria.js` (o editar el array `galeria` de `js/data.js` respetando los marcadores).
 - Antes de subir imágenes nuevas, normalizarlas con `python scripts/normalizar-imagenes.py` (máx. 1600 px, JPEG calidad 82), desde la raíz.
