@@ -19,14 +19,17 @@ window.ACRUX_DATA = {
             entrada: "Libre y gratuita",
 
             programa: [
+                // activo: true muestra la obra; activo: false la conserva fuera del programa
                 {
+                    activo: true,
                     orden: "2",
                     titulo: "SICUT LILIUM INTER SPINAS",
                     compositor: "M. Raczynski",
                     anio: "2006",
                     nota: "Inspirada en un pasaje del Cantar de los Cantares, esta obra evoca la belleza, la ternura y el amor a través de una delicada escritura coral. Su melodía repite con serenidad: \"Como el lirio entre las espinas, así eres tú, amada mía\", convirtiendo un antiguo poema en una experiencia musical íntima y contemplativa."
-                },/*
+                },
                 {
+                    activo: false,
                     orden: "4",
                     titulo: "ALLELUIA",
                     compositor: "Fredrik Sixten",
@@ -34,13 +37,15 @@ window.ACRUX_DATA = {
                     nota: "Alleluia es una antigua expresión hebrea de alegría y alabanza. En esta obra, una sola palabra se transforma en un recorrido musical que va desde la contemplación hasta la celebración, expresando gratitud, esperanza y entusiasmo a través de una escritura coral luminosa y expansiva."
                 },
                 {
+                    activo: false,
                     orden: "3",
                     titulo: "O NATA LUX",
                     compositor: "Morten Lauridsen",
                     anio: "1997",
                     nota: "Un abrazo de luz en la oscuridad. Una voz que se eleva en una súplica suave y muy sentida \"Luz nacida de la Luz, Jesús, Redentor del mundo, ten piedad de nosotros que te suplicamos\"."
-                },*/
+                },
                 {
+                    activo: true,
                     orden: "9",
                     titulo: "DIES IRAE",
                     compositor: "Michael John Trotta",
@@ -48,14 +53,16 @@ window.ACRUX_DATA = {
                     texto: "Tradicional",
                     nota: "Inspirada en el célebre himno medieval Dies Irae (\"Día de la ira\"), esta obra recrea la intensidad del antiguo poema que describe el Juicio Final. La música alterna momentos de gran dramatismo con pasajes de recogimiento, reflejando tanto el temor como la esperanza y la búsqueda de misericordia."
                 },
-                /*{
+                {
+                    activo: false,
                     orden: "3",
                     titulo: "EARTH SONG",
                     compositor: "Frank Ticheli",
                     anio: "2006",
                     nota: "\"Canción de la Tierra\" es una reflexión sobre el sufrimiento humano y los desafíos de nuestro tiempo. Frente al dolor y la incertidumbre, la obra propone un mensaje de esperanza, recordándonos que la música y el canto pueden ser un refugio, un consuelo y una fuerza capaz de inspirar un futuro mejor."
-                },*/
+                },
                 {
+                    activo: true,
                     orden: "3",
                     titulo: "THERE WILL BE REST",
                     compositor: "Frank Ticheli",
@@ -63,8 +70,8 @@ window.ACRUX_DATA = {
                     anio: "1999",
                     nota: "Sobre un poema de la escritora estadounidense Sara Teasdale, esta obra imagina un paisaje nocturno de silencio, estrellas y serenidad. La música invita a detenerse, respirar y encontrar un espacio de paz interior, donde el descanso y la belleza ofrecen consuelo frente a las inquietudes de la vida."
                 },
-                /*
                 {
+                    activo: false,
                     orden: "7",
                     titulo: "SIXTEEN TONS",
                     musica_letra: "Merle Travis",
@@ -72,15 +79,16 @@ window.ACRUX_DATA = {
                     anio: "2013",
                     nota: "Dieciséis toneladas. Un retrato crudo y sincero de la vida del trabajador del carbón. Un hombre fuerte, hecho de músculo y sangre, pero con una tragedia: la deuda. \"Cargas dieciséis toneladas, ¿qué obtienes? Otro día más viejo y más endeudado. San Pedro no me lleva porque le debo hasta mi alma a mi patrón\"."
                 },
-
                 {
+                    activo: false,
                     orden: "7",
                     titulo: "LA MORENA",
                     arreglo: "Julio Morales",
                     anio: "2013",
                     nota: "Con el color y la vitalidad del folclore mexicano, esta canción narra el cortejo de un joven enamorado que promete a \"La Morena\" un viaje extraordinario a bordo de un tren imaginario, construido con durmientes de plata y rieles de marfil. Llena de humor, picardía y ritmo, celebra la alegría de la música popular."
-                },*/
+                },
                 {
+                    activo: true,
                     orden: "7",
                     titulo: "LOS MAREADOS",
                     letra: "Enrique Cadícamo",
@@ -89,6 +97,7 @@ window.ACRUX_DATA = {
                     nota: "Uno de los grandes clásicos del tango argentino. En un último encuentro, dos antiguos amantes brindan mientras intentan disimular el dolor de una despedida definitiva. La música combina nostalgia, pasión y elegancia, convirtiendo esta historia de amor perdido en una de las páginas más memorables del repertorio porteño. <br>Solistas: <strong>Ivana Morales y Mariano Arenas</strong>"
                 },
                 {
+                    activo: true,
                     orden: "5",
                     titulo: "GLORIA CUM SANCTO SPIRITU",
                     compositor: "Hyo-Won Woo",
@@ -96,6 +105,7 @@ window.ACRUX_DATA = {
                     nota: "Basada en el tradicional texto del Gloria, esta obra celebra la alegría, la paz y la alabanza con un lenguaje musical contemporáneo. La compositora combina intensidad rítmica, contrastes expresivos y una escritura coral vibrante para dar nueva vida a uno de los himnos más antiguos de la tradición cristiana."
                 },
                 {
+                    activo: true,
                     orden: "10",
                     titulo: "SWING LOW, SWEET CHARIOT",
                     genero: "Spiritual",
@@ -103,7 +113,8 @@ window.ACRUX_DATA = {
                     anio: "1994",
                     nota: "Un emotivo espiritual afroamericano que nos trae una melodía de profunda esperanza. Es un canto de liberación, que utiliza la imagen de una \"dulce carroza\" (sweet chariot) que con su suave balanceo, viene a liberarme de las cadenas de la esclavitud para llevarme a casa."
                 },
-                /*{
+                {
+                    activo: false,
                     titulo: "BALDOSA FLOJA",
                     musica_original: "F. Sassone y J. Bocazzi",
                     letra_original: "Dante Gilardoni",
@@ -113,6 +124,7 @@ window.ACRUX_DATA = {
                     nota: "Una milonga que en su versión coral adquiere una nueva dimensión de expresividad. La \"Baldosa Floja\" con su ritmo característico y su letra nostálgica, evoca la esencia del tango y la danza popular argentina, invitando a la reflexión sobre el destino y la constancia en el amor."
                 },
                 {
+                    activo: false,
                     titulo: "TE QUIERO",
                     letra: "Mario Benedetti",
                     musica: "Alberto Favero",
@@ -121,14 +133,15 @@ window.ACRUX_DATA = {
                     nota: "Basado en el célebre poema de Mario Benedetti, este arreglo coral de Liliana Cangiano transforma la emotiva poesía en una experiencia musical conmovedora. La obra es un canto al amor en sus múltiples facetas, celebrando la complicidad, la rebeldía y la conexión profunda."
                 },
                 {
+                    activo: false,
                     titulo: "SAMBA LANDÓ",
                     compositores: "Manns / Salinas / Seves",
                     arreglo: "Joaquín Martínez Dávila",
                     anio: "2024",
                     nota: "Una enérgica samba con ritmos vibrantes y un mensaje de libertad. Este arreglo coral de \"Samba Landó\" invita a dejarse llevar por la percusión vocal y la cadencia de la música afro-latinoamericana, celebrando la libertad y la danza."
-                }
-                */
+                },
                 {
+                    activo: true,
                     orden: "6",
                     titulo: "PRAYER",
                     compositor: "Henry Newmann",
@@ -137,6 +150,7 @@ window.ACRUX_DATA = {
                     nota: "Esta obra toma como base un fragmento de Radiating Christ, oración escrita por John Henry Newman en el siglo XIX. Difundida posteriormente por la Madre Teresa de Calcuta dentro de la espiritualidad de su congregación, la oración expresa el deseo de que la propia vida refleje el amor, la bondad y la luz de Dios hacia los demás. La música realza su carácter íntimo y profundamente meditativo."
                 },
                 {
+                    activo: true,
                     orden: "8",
                     titulo: "LIGHT OF A CLEAR BLUE MORNING",
                     compositor: "Dolly Parton",
@@ -145,6 +159,7 @@ window.ACRUX_DATA = {
                     nota: "Escrita originalmente por Dolly Parton en 1977, esta canción nació como una expresión de esperanza después de un momento de cambio en su vida. El arreglo coral de Craig Hella Johnson potencia su fuerza emocional y convierte este clásico de la música popular en un canto a la resiliencia y a la confianza en que, tras los momentos difíciles, siempre puede aparecer una nueva luz."
                 },
                 {
+                    activo: true,
                     orden: "1",
                     titulo: "AVE MARIS STELLA",
                     compositor: "Piotr Janczak",
@@ -152,6 +167,7 @@ window.ACRUX_DATA = {
                     nota: "Musicalización coral del antiguo himno latino del mismo nombre, uno de los cantos marianos más importantes de la tradición cristiana. El Ave Maris Stella (Salve, estrella del mar) es un himno compuesto aproximadamente entre los siglos VIII y IX. Durante siglos formó parte de la liturgia de las Vísperas de las fiestas de la Virgen María, especialmente en la tradición católica."
                 },
                 {
+                    activo: true,
                     orden: "4",
                     titulo: "A LITTLE WHILE",
                     compositor: "Ily Mathew Maniano",

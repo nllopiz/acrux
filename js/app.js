@@ -79,7 +79,9 @@
         }
 
         lista.forEach(concierto => {
+            // Solo se muestran las obras activas; si falta el campo, se considera activa.
             const programa = [...(concierto.programa || [])]
+                .filter(obra => obra.activo !== false)
                 .sort((a, b) => Number(a.orden) - Number(b.orden));
 
             const programaHtml = programa.length
