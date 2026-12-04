@@ -29,6 +29,7 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 - **Contenido publicado (02/12/2026):** hero con subtítulo "ENSAMBLE VOCAL" a `clamp(1.7rem, 3.6vw, 2.1rem)`; sección Conciertos con "Cierre de Temporada 2026" (viernes 4 de diciembre, 21:00, Sala Elina Alba, entrada libre y gratuita).
 - **Programa editable (03/12/2026):** cada obra de `js/data.js` tiene `activo: true/false`; `js/app.js` filtra las inactivas. Las 8 obras que estaban comentadas ahora quedan en el array con `activo: false`. Commit `8d9c816`.
 - **Galería y programa (03/12/2026):** la foto de la performance quedó como `coro23.jpeg` (800×447, ~62 KB) y la foto grupal anterior pasó a `coro24.jpeg`; el carrusel tiene 23 fotos (se quitaron `coro8.jpeg`, `coro18.jpeg` y `coro19.jpeg`). El programa del cierre quedó con 12 obras activas; EARTH SONG y LA MORENA pasaron a activas y se reordenaron las obras. Commits `c8be68d` (programa y primera foto), `4971abd` (reordenamiento `coro23`/`coro24`) y `af2a64a` (fotos quitadas).
+- **Carrusel (03/12/2026):** el avance usa `translateX(-N × 100%)` en lugar de píxeles; se eliminó la medición con `clientWidth`, que acumulaba un resto de la foto anterior con anchos fraccionarios (zoom o escalado de Windows). Commit `eee9451`. Verificado a 390, 768 y 1440 px con anchos fraccionarios: resto 0 en los 23 slides y wrap-around correcto.
 - Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, subtítulo en 2 líneas a 320 px y 1 línea desde 390 px, 23 slides, 36 integrantes, 4 grupos por cuerda, sticky header, toggle del programa y póster nuevo cargando. La versión archivada también se verificó y conserva sus recursos.
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
 - `.gitignore` restaurado en la raíz; `netlify.toml` sigue publicando `.` y el deploy es estático (sin build).
@@ -153,7 +154,7 @@ IIFE con `'use strict'` que lee `window.ACRUX_DATA` y ejecuta todo al `DOMConten
   - Pausa cuando la pestaña no está visible.
   - Swipe táctil (umbral de 50 px).
   - Respeta `prefers-reduced-motion` (no inicia autoplay).
-  - Recalcula el ancho en `resize` y en `load`.
+  - Desplazamiento porcentual (`translateX(-N × 100%)`), exacto también con anchos fraccionarios.
 - **`renderIntegrantes()`**: agrupa por cuerda en el orden Soprano → Contralto → Tenor → Bajo, ordena alfabéticamente con `localeCompare('es')` y agrega un título de grupo (`.members-group-title`).
 - **Año dinámico**: actualiza `#year` con `new Date().getFullYear()`.
 
@@ -342,6 +343,7 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
 - Remoto corregido a `nllopiz/acrux` y push de `main` (`c530653..6a7c4df`).
 
 ```
+eee9451 galeria: corrige el desplazamiento del carrusel
 af2a64a galeria: quita coro8, coro18 y coro19
 4971abd galeria: sincroniza coro23 y coro24
 c8be68d contenido: agrega foto a la galeria y actualiza el programa
