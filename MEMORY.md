@@ -28,7 +28,7 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 - **Estado Git (02/12/2026):** commit `675e97c` con el subtítulo al doble y los datos del concierto de cierre; pusheado a `origin/main` y desplegado en Netlify.
 - **Contenido publicado (02/12/2026):** hero con subtítulo "ENSAMBLE VOCAL" a `clamp(1.7rem, 3.6vw, 2.1rem)`; sección Conciertos con "Cierre de Temporada 2026" (viernes 4 de diciembre, 21:00, Sala Elina Alba, entrada libre y gratuita).
 - **Programa editable (03/12/2026):** cada obra de `js/data.js` tiene `activo: true/false`; `js/app.js` filtra las inactivas. Las 8 obras que estaban comentadas ahora quedan en el array con `activo: false`. Commit `8d9c816`.
-- **Galería y programa (03/12/2026):** se agregó `coro23.1.jpeg` (800×447, ~62 KB) al final del carrusel, que ahora tiene 26 fotos. El programa del cierre quedó con 12 obras activas; EARTH SONG y LA MORENA pasaron a activas y se reordenaron las obras. Commit `c8be68d`, publicado y verificado en Netlify.
+- **Galería y programa (03/12/2026):** la foto de la performance quedó como `coro23.jpeg` (800×447, ~62 KB) y la foto grupal anterior pasó a `coro24.jpeg`; el carrusel tiene 26 fotos. El programa del cierre quedó con 12 obras activas; EARTH SONG y LA MORENA pasaron a activas y se reordenaron las obras. Commits `c8be68d` (programa y primera foto) y `4971abd` (reordenamiento `coro23`/`coro24`).
 - Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, subtítulo en 2 líneas a 320 px y 1 línea desde 390 px, 26 slides, 36 integrantes, 4 grupos por cuerda, sticky header, toggle del programa y póster nuevo cargando. La versión archivada también se verificó y conserva sus recursos.
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
 - `.gitignore` restaurado en la raíz; `netlify.toml` sigue publicando `.` y el deploy es estático (sin build).
@@ -332,7 +332,7 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
 **Mudanza a la raíz (01/12/2026)** — el rediseño pasó a la raíz y el sitio anterior a `web-acrux-0/`; documentación actualizada, SEO de la raíz y verificación de ambos sitios. Commit `ddbe977`.
 **Contenido (02/12/2026)** — subtítulo "ENSAMBLE VOCAL" al doble y datos del Cierre de Temporada 2026; commit `675e97c`.
 **Programa editable (03/12/2026)** — campo `activo` por obra y filtro en `js/app.js`; commit `8d9c816`.
-**Galería y programa (03/12/2026)** — nueva foto `coro23.1.jpeg`, 26 imágenes y programa con 12 obras activas; commit `c8be68d`.
+**Galería y programa (03/12/2026)** — 26 imágenes (`coro23.jpeg` y `coro24.jpeg` reordenadas) y programa con 12 obras activas; commits `c8be68d` y `4971abd`.
 **Galería y remotos (28/11/2026):**
 - `5a2ca1e` — script `scripts/actualizar-galeria.js`.
 - `868717c` — normalización de imágenes (Pillow).
@@ -342,6 +342,7 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
 - Remoto corregido a `nllopiz/acrux` y push de `main` (`c530653..6a7c4df`).
 
 ```
+4971abd galeria: sincroniza coro23 y coro24
 c8be68d contenido: agrega foto a la galeria y actualiza el programa
 8d9c816 programa: agrega activo por obra y filtra las inactivas
 6c23828 seo: actualiza lastmod del sitemap
