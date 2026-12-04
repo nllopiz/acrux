@@ -28,8 +28,8 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 - **Estado Git (02/12/2026):** commit `675e97c` con el subtítulo al doble y los datos del concierto de cierre; pusheado a `origin/main` y desplegado en Netlify.
 - **Contenido publicado (02/12/2026):** hero con subtítulo "ENSAMBLE VOCAL" a `clamp(1.7rem, 3.6vw, 2.1rem)`; sección Conciertos con "Cierre de Temporada 2026" (viernes 4 de diciembre, 21:00, Sala Elina Alba, entrada libre y gratuita).
 - **Programa editable (03/12/2026):** cada obra de `js/data.js` tiene `activo: true/false`; `js/app.js` filtra las inactivas. Las 8 obras que estaban comentadas ahora quedan en el array con `activo: false`. Commit `8d9c816`.
-- **Galería y programa (03/12/2026):** la foto de la performance quedó como `coro23.jpeg` (800×447, ~62 KB) y la foto grupal anterior pasó a `coro24.jpeg`; el carrusel tiene 26 fotos. El programa del cierre quedó con 12 obras activas; EARTH SONG y LA MORENA pasaron a activas y se reordenaron las obras. Commits `c8be68d` (programa y primera foto) y `4971abd` (reordenamiento `coro23`/`coro24`).
-- Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, subtítulo en 2 líneas a 320 px y 1 línea desde 390 px, 26 slides, 36 integrantes, 4 grupos por cuerda, sticky header, toggle del programa y póster nuevo cargando. La versión archivada también se verificó y conserva sus recursos.
+- **Galería y programa (03/12/2026):** la foto de la performance quedó como `coro23.jpeg` (800×447, ~62 KB) y la foto grupal anterior pasó a `coro24.jpeg`; el carrusel tiene 23 fotos (se quitaron `coro8.jpeg`, `coro18.jpeg` y `coro19.jpeg`). El programa del cierre quedó con 12 obras activas; EARTH SONG y LA MORENA pasaron a activas y se reordenaron las obras. Commits `c8be68d` (programa y primera foto), `4971abd` (reordenamiento `coro23`/`coro24`) y `af2a64a` (fotos quitadas).
+- Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, subtítulo en 2 líneas a 320 px y 1 línea desde 390 px, 23 slides, 36 integrantes, 4 grupos por cuerda, sticky header, toggle del programa y póster nuevo cargando. La versión archivada también se verificó y conserva sus recursos.
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
 - `.gitignore` restaurado en la raíz; `netlify.toml` sigue publicando `.` y el deploy es estático (sin build).
 
@@ -59,7 +59,7 @@ Web Acrux/
 ├── images/
 │   ├── Estrella1.jpg           # Fondo del hero
 │   ├── conciertos/             # 7 pósters (incluye flyerConciertoCierre2026.jpeg)
-│   └── galeria/                # 26 fotos del carrusel
+│   └── galeria/                # 23 fotos del carrusel
 └── web-acrux-0/                # Versión anterior archivada y autocontenida
     ├── index.html
     ├── style.css
@@ -87,7 +87,7 @@ Secciones dentro de `<main>`:
 2. **Hero** (`#inicio`): fondo `images/Estrella1.jpg` con overlay azul noche; título "ACRUX", subtítulo "ENSAMBLE VOCAL" y botones "Próximos conciertos" y "Conocenos". El hero se precarga con `<link rel="preload">`.
 3. **Próximos Conciertos** (`#proxConciertos`): la sección tiene el id directamente (se eliminó el ancla vacía) y el contenedor `#conciertos-list` se llena desde `js/app.js` con los datos de `js/data.js`.
 4. **Sobre Nosotros** (`#sobre-nosotros`, con `.section-alt`): historia del coro (nombre inspirado en Alpha Crucis), director y asistente, y grilla `.members-grid` generada por JS.
-5. **Galería** (`#galeria`): carrusel con 26 imágenes. El HTML solo contiene `.carousel-slide` vacío; las imágenes se generan desde el array `galeria` de `js/data.js`. El carrusel es una región accesible (`role="region"`, `aria-roledescription="carrusel"`, `aria-label="Galería de fotos"`) y los botones tienen `type="button"` y etiquetas descriptivas.
+5. **Galería** (`#galeria`): carrusel con 23 imágenes. El HTML solo contiene `.carousel-slide` vacío; las imágenes se generan desde el array `galeria` de `js/data.js`. El carrusel es una región accesible (`role="region"`, `aria-roledescription="carrusel"`, `aria-label="Galería de fotos"`) y los botones tienen `type="button"` y etiquetas descriptivas.
 6. **Sumate** (`#sumate`, con `.section-alt`): invitación a audiciones con enlace corto al Formulario de Google: `https://forms.gle/JcPsyFKEUiJkVZHD8` (verificado: "Formulario de audición para aspirantes 2026").
 7. **Contacto** (`#contacto`): email de contacto. El enlace de Instagram está comentado.
 8. **Footer**: "© 2026 Ensamble Vocal Acrux"; el año se actualiza dinámicamente con JS (`#year`).
@@ -145,7 +145,7 @@ IIFE con `'use strict'` que lee `window.ACRUX_DATA` y ejecuta todo al `DOMConten
 - **`renderObra(obra)`**: arma cada `<li>` con los campos opcionales (compositor, letra, arreglo, género, año, etc.) y la nota.
 - **`renderDatosConcierto(concierto)`**: solo renderiza fecha/hora/lugar/dirección/entrada si `mostrarDatos` es `true`.
 - **Toggle del programa**: el botón alterna la clase `.is-open` en `.programa-detail`, actualiza `aria-expanded` y cambia el texto entre "Ver Programa" y "Ocultar Programa".
-- **`renderGaleria()`**: genera las 26 `<img>` dentro de `.carousel-slide`; la primera carga de forma eager y el resto con `loading="lazy"` y `decoding="async"`.
+- **`renderGaleria()`**: genera las 23 `<img>` dentro de `.carousel-slide`; la primera carga de forma eager y el resto con `loading="lazy"` y `decoding="async"`.
 - **`initCarrusel()`**:
   - Navegación manual (prev/next) con wrap-around.
   - Autoplay cada 5 s.
@@ -332,7 +332,7 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
 **Mudanza a la raíz (01/12/2026)** — el rediseño pasó a la raíz y el sitio anterior a `web-acrux-0/`; documentación actualizada, SEO de la raíz y verificación de ambos sitios. Commit `ddbe977`.
 **Contenido (02/12/2026)** — subtítulo "ENSAMBLE VOCAL" al doble y datos del Cierre de Temporada 2026; commit `675e97c`.
 **Programa editable (03/12/2026)** — campo `activo` por obra y filtro en `js/app.js`; commit `8d9c816`.
-**Galería y programa (03/12/2026)** — 26 imágenes (`coro23.jpeg` y `coro24.jpeg` reordenadas) y programa con 12 obras activas; commits `c8be68d` y `4971abd`.
+**Galería y programa (03/12/2026)** — 23 imágenes (`coro23.jpeg` y `coro24.jpeg` reordenadas; se quitaron `coro8`, `coro18` y `coro19`) y programa con 12 obras activas; commits `c8be68d`, `4971abd` y `af2a64a`.
 **Galería y remotos (28/11/2026):**
 - `5a2ca1e` — script `scripts/actualizar-galeria.js`.
 - `868717c` — normalización de imágenes (Pillow).
@@ -342,6 +342,7 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
 - Remoto corregido a `nllopiz/acrux` y push de `main` (`c530653..6a7c4df`).
 
 ```
+af2a64a galeria: quita coro8, coro18 y coro19
 4971abd galeria: sincroniza coro23 y coro24
 c8be68d contenido: agrega foto a la galeria y actualiza el programa
 8d9c816 programa: agrega activo por obra y filtra las inactivas
