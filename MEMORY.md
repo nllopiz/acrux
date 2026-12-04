@@ -28,7 +28,8 @@ Sitio web estático (HTML + CSS + JavaScript vanilla, sin build) del **Ensamble 
 - **Estado Git (02/12/2026):** commit `675e97c` con el subtítulo al doble y los datos del concierto de cierre; pusheado a `origin/main` y desplegado en Netlify.
 - **Contenido publicado (02/12/2026):** hero con subtítulo "ENSAMBLE VOCAL" a `clamp(1.7rem, 3.6vw, 2.1rem)`; sección Conciertos con "Cierre de Temporada 2026" (viernes 4 de diciembre, 21:00, Sala Elina Alba, entrada libre y gratuita).
 - **Programa editable (03/12/2026):** cada obra de `js/data.js` tiene `activo: true/false`; `js/app.js` filtra las inactivas. Las 8 obras que estaban comentadas ahora quedan en el array con `activo: false`. Commit `8d9c816`.
-- Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, subtítulo en 2 líneas a 320 px y 1 línea desde 390 px, 25 slides, 36 integrantes, 4 grupos por cuerda, sticky header, toggle del programa y póster nuevo cargando. La versión archivada también se verificó y conserva sus recursos.
+- **Galería y programa (03/12/2026):** se agregó `coro23.1.jpeg` (800×447, ~62 KB) al final del carrusel, que ahora tiene 26 fotos. El programa del cierre quedó con 12 obras activas; EARTH SONG y LA MORENA pasaron a activas y se reordenaron las obras.
+- Verificado con Chrome headless en 320, 390, 768 y 1440 px: sin overflow horizontal, subtítulo en 2 líneas a 320 px y 1 línea desde 390 px, 26 slides, 36 integrantes, 4 grupos por cuerda, sticky header, toggle del programa y póster nuevo cargando. La versión archivada también se verificó y conserva sus recursos.
 - `MEMORY.md` se mantiene como documentación viva del proyecto.
 - `.gitignore` restaurado en la raíz; `netlify.toml` sigue publicando `.` y el deploy es estático (sin build).
 
@@ -58,7 +59,7 @@ Web Acrux/
 ├── images/
 │   ├── Estrella1.jpg           # Fondo del hero
 │   ├── conciertos/             # 7 pósters (incluye flyerConciertoCierre2026.jpeg)
-│   └── galeria/                # 25 fotos del carrusel
+│   └── galeria/                # 26 fotos del carrusel
 └── web-acrux-0/                # Versión anterior archivada y autocontenida
     ├── index.html
     ├── style.css
@@ -86,7 +87,7 @@ Secciones dentro de `<main>`:
 2. **Hero** (`#inicio`): fondo `images/Estrella1.jpg` con overlay azul noche; título "ACRUX", subtítulo "ENSAMBLE VOCAL" y botones "Próximos conciertos" y "Conocenos". El hero se precarga con `<link rel="preload">`.
 3. **Próximos Conciertos** (`#proxConciertos`): la sección tiene el id directamente (se eliminó el ancla vacía) y el contenedor `#conciertos-list` se llena desde `js/app.js` con los datos de `js/data.js`.
 4. **Sobre Nosotros** (`#sobre-nosotros`, con `.section-alt`): historia del coro (nombre inspirado en Alpha Crucis), director y asistente, y grilla `.members-grid` generada por JS.
-5. **Galería** (`#galeria`): carrusel con 25 imágenes. El HTML solo contiene `.carousel-slide` vacío; las imágenes se generan desde el array `galeria` de `js/data.js`. El carrusel es una región accesible (`role="region"`, `aria-roledescription="carrusel"`, `aria-label="Galería de fotos"`) y los botones tienen `type="button"` y etiquetas descriptivas.
+5. **Galería** (`#galeria`): carrusel con 26 imágenes. El HTML solo contiene `.carousel-slide` vacío; las imágenes se generan desde el array `galeria` de `js/data.js`. El carrusel es una región accesible (`role="region"`, `aria-roledescription="carrusel"`, `aria-label="Galería de fotos"`) y los botones tienen `type="button"` y etiquetas descriptivas.
 6. **Sumate** (`#sumate`, con `.section-alt`): invitación a audiciones con enlace corto al Formulario de Google: `https://forms.gle/JcPsyFKEUiJkVZHD8` (verificado: "Formulario de audición para aspirantes 2026").
 7. **Contacto** (`#contacto`): email de contacto. El enlace de Instagram está comentado.
 8. **Footer**: "© 2026 Ensamble Vocal Acrux"; el año se actualiza dinámicamente con JS (`#year`).
@@ -132,7 +133,7 @@ Define `window.ACRUX_DATA` con tres colecciones:
 - **`integrantes`**: 36 personas con `nombre` y `cuerda`.
 - **`galeria`**: rutas de imágenes en el orden en que se muestran. Se sincroniza con la carpeta `images/galeria/` mediante `node scripts/actualizar-galeria.js` (los marcadores `// GALERIA_INICIO` y `// GALERIA_FIN` delimitan la lista). Conserva el orden existente y agrega al final las imágenes nuevas.
 
-El concierto de cierre se publicó el 02/12/2026 con `mostrarDatos: true`; la sección muestra el póster, los datos del evento y el programa completo (10 obras). El `id` numérico se usa para los `aria-controls` del toggle del programa.
+El concierto de cierre se publicó el 02/12/2026 con `mostrarDatos: true`; la sección muestra el póster, los datos del evento y el programa completo (12 obras activas). El `id` numérico se usa para los `aria-controls` del toggle del programa.
 
 Cada obra del `programa` tiene un campo booleano `activo`: las obras con `activo: false` quedan guardadas en el archivo pero no se renderizan. `js/app.js` filtra antes de ordenar por `orden`. Para sacar una obra del programa alcanza con poner `activo: false`; no hace falta comentar el objeto.
 
@@ -144,7 +145,7 @@ IIFE con `'use strict'` que lee `window.ACRUX_DATA` y ejecuta todo al `DOMConten
 - **`renderObra(obra)`**: arma cada `<li>` con los campos opcionales (compositor, letra, arreglo, género, año, etc.) y la nota.
 - **`renderDatosConcierto(concierto)`**: solo renderiza fecha/hora/lugar/dirección/entrada si `mostrarDatos` es `true`.
 - **Toggle del programa**: el botón alterna la clase `.is-open` en `.programa-detail`, actualiza `aria-expanded` y cambia el texto entre "Ver Programa" y "Ocultar Programa".
-- **`renderGaleria()`**: genera las 25 `<img>` dentro de `.carousel-slide`; la primera carga de forma eager y el resto con `loading="lazy"` y `decoding="async"`.
+- **`renderGaleria()`**: genera las 26 `<img>` dentro de `.carousel-slide`; la primera carga de forma eager y el resto con `loading="lazy"` y `decoding="async"`.
 - **`initCarrusel()`**:
   - Navegación manual (prev/next) con wrap-around.
   - Autoplay cada 5 s.
@@ -156,7 +157,7 @@ IIFE con `'use strict'` que lee `window.ACRUX_DATA` y ejecuta todo al `DOMConten
 - **`renderIntegrantes()`**: agrupa por cuerda en el orden Soprano → Contralto → Tenor → Bajo, ordena alfabéticamente con `localeCompare('es')` y agrega un título de grupo (`.members-group-title`).
 - **Año dinámico**: actualiza `#year` con `new Date().getFullYear()`.
 
-### 5.3 Programa activo (10 obras)
+### 5.3 Programa activo (12 obras)
 
 | Orden | Título | Autor / detalle |
 |---|---|---|
@@ -165,15 +166,17 @@ IIFE con `'use strict'` que lee `window.ACRUX_DATA` y ejecuta todo al `DOMConten
 | 3 | THERE WILL BE REST | Frank Ticheli, letra de Sara Teasdale (1999) |
 | 4 | A LITTLE WHILE | Ily Mathew Maniano (2020) |
 | 5 | GLORIA CUM SANCTO SPIRITU | Hyo-Won Woo (2002) |
-| 6 | PRAYER | Henry Newmann, arreglo René Clausen (2009) |
-| 7 | LOS MAREADOS | letra Enrique Cadícamo, arreglo Liliana Cangiano (1991); solistas Ivana Morales y Mariano Arenas |
-| 8 | LIGHT OF A CLEAR BLUE MORNING | Dolly Parton, arreglo Craig Hella Johnson (2010) |
-| 9 | DIES IRAE | Michael John Trotta, texto tradicional (2020) |
-| 10 | SWING LOW, SWEET CHARIOT | Spiritual, arreglo David L. Brunner (1994) |
+| 6 | EARTH SONG | Frank Ticheli (2006) |
+| 7 | PRAYER | Henry Newmann, arreglo René Clausen (2009) |
+| 8 | LOS MAREADOS | letra Enrique Cadícamo, arreglo Liliana Cangiano (1991); solistas Ivana Morales y Mariano Arenas |
+| 9 | LA MORENA | arreglo Julio Morales (2013) |
+| 10 | LIGHT OF A CLEAR BLUE MORNING | Dolly Parton, arreglo Craig Hella Johnson (2010) |
+| 11 | DIES IRAE | Michael John Trotta, texto tradicional (2020) |
+| 12 | SWING LOW, SWEET CHARIOT | Spiritual, arreglo David L. Brunner (1994) |
 
-El array contiene 18 obras: 10 activas y 8 inactivas.
+El array contiene 18 obras: 12 activas y 6 inactivas.
 
-**Obras inactivas (8, `activo: false`):** ALLELUIA (Fredrik Sixten), O NATA LUX (Morten Lauridsen), EARTH SONG (Frank Ticheli), SIXTEEN TONS (Merle Travis / Kirby Shaw), LA MORENA (Julio Morales), BALDOSA FLOJA (versión coral Rolando Budini), TE QUIERO (Benedetti / Favero / Cangiano) y SAMBA LANDÓ (Manns / Salinas / Seves, arreglo Joaquín Martínez Dávila).
+**Obras inactivas (6, `activo: false`):** ALLELUIA (Fredrik Sixten), O NATA LUX (Morten Lauridsen), SIXTEEN TONS (Merle Travis / Kirby Shaw), BALDOSA FLOJA (versión coral Rolando Budini), TE QUIERO (Benedetti / Favero / Cangiano) y SAMBA LANDÓ (Manns / Salinas / Seves, arreglo Joaquín Martínez Dávila).
 
 ### 5.4 Integrantes (36)
 
@@ -305,7 +308,7 @@ Las fases 1–6 se aplicaron al sitio anterior, hoy archivado en `web-acrux-0/`.
 **Pendientes:**
 1. **Netlify:** `netlify.toml` publica `.`, así que también publica `web-acrux-0/`, que se marca noindex por header. Evaluar si conviene excluir el archivo de la publicación.
 2. **Horario del flyer archivado:** el HTML del 5/7/2026 indica 20:00 hs y el póster 21:00 hs. Resolver solo si se reutiliza ese material.
-3. **Órdenes de obras inactivas:** varias comparten `orden: "3"` y `"7"`; además, BALDOSA FLOJA, TE QUIERO y SAMBA LANDÓ no tienen `orden`. Al activarlas, definir un orden único.
+3. **Órdenes de obras inactivas:** ALLELUIA (4), O NATA LUX (3) y SIXTEEN TONS (7) comparten orden con obras activas; si se activan, reasignar. BALDOSA FLOJA (13), TE QUIERO (14) y SAMBA LANDÓ (15) ya tienen orden.
 4. **Ícono de Instagram:** el enlace sigue comentado. Si se reactiva, agregar un SVG inline.
 5. **Flyers duplicados:** las tres variantes quedaron en `web-acrux-0/flyers/`. Reevaluar si se conserva el archivo.
 

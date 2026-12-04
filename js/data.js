@@ -26,7 +26,7 @@ window.ACRUX_DATA = {
                     titulo: "SICUT LILIUM INTER SPINAS",
                     compositor: "M. Raczynski",
                     anio: "2006",
-                    nota: "Inspirada en un pasaje del Cantar de los Cantares, esta obra evoca la belleza, la ternura y el amor a través de una delicada escritura coral. Su melodía repite con serenidad: \"Como el lirio entre las espinas, así eres tú, amada mía\", convirtiendo un antiguo poema en una experiencia musical íntima y contemplativa."
+                    nota: "Inspirada en un pasaje del Cantar de los Cantares, esta obra evoca la belleza, la ternura y el amor a través de una delicada escritura coral. Su melodía repite con serenidad: \"Como el lirio entre las espinas, así eres tú, amada mía\", convirtiendo un antiguo poema en una experiencia musical íntima."
                 },
                 {
                     activo: false,
@@ -46,7 +46,7 @@ window.ACRUX_DATA = {
                 },
                 {
                     activo: true,
-                    orden: "9",
+                    orden: "11",
                     titulo: "DIES IRAE",
                     compositor: "Michael John Trotta",
                     anio: 2020,
@@ -54,8 +54,8 @@ window.ACRUX_DATA = {
                     nota: "Inspirada en el célebre himno medieval Dies Irae (\"Día de la ira\"), esta obra recrea la intensidad del antiguo poema que describe el Juicio Final. La música alterna momentos de gran dramatismo con pasajes de recogimiento, reflejando tanto el temor como la esperanza y la búsqueda de misericordia."
                 },
                 {
-                    activo: false,
-                    orden: "3",
+                    activo: true,
+                    orden: "6",
                     titulo: "EARTH SONG",
                     compositor: "Frank Ticheli",
                     anio: "2006",
@@ -80,8 +80,8 @@ window.ACRUX_DATA = {
                     nota: "Dieciséis toneladas. Un retrato crudo y sincero de la vida del trabajador del carbón. Un hombre fuerte, hecho de músculo y sangre, pero con una tragedia: la deuda. \"Cargas dieciséis toneladas, ¿qué obtienes? Otro día más viejo y más endeudado. San Pedro no me lleva porque le debo hasta mi alma a mi patrón\"."
                 },
                 {
-                    activo: false,
-                    orden: "7",
+                    activo: true,
+                    orden: "9",
                     titulo: "LA MORENA",
                     arreglo: "Julio Morales",
                     anio: "2013",
@@ -89,7 +89,7 @@ window.ACRUX_DATA = {
                 },
                 {
                     activo: true,
-                    orden: "7",
+                    orden: "8",
                     titulo: "LOS MAREADOS",
                     letra: "Enrique Cadícamo",
                     arreglo: "Liliana Cangiano",
@@ -106,7 +106,7 @@ window.ACRUX_DATA = {
                 },
                 {
                     activo: true,
-                    orden: "10",
+                    orden: "12",
                     titulo: "SWING LOW, SWEET CHARIOT",
                     genero: "Spiritual",
                     arreglo: "David L. Brunner",
@@ -115,6 +115,7 @@ window.ACRUX_DATA = {
                 },
                 {
                     activo: false,
+                    orden: "13",
                     titulo: "BALDOSA FLOJA",
                     musica_original: "F. Sassone y J. Bocazzi",
                     letra_original: "Dante Gilardoni",
@@ -125,6 +126,7 @@ window.ACRUX_DATA = {
                 },
                 {
                     activo: false,
+                    orden: "14",
                     titulo: "TE QUIERO",
                     letra: "Mario Benedetti",
                     musica: "Alberto Favero",
@@ -134,6 +136,7 @@ window.ACRUX_DATA = {
                 },
                 {
                     activo: false,
+                    orden: "15",
                     titulo: "SAMBA LANDÓ",
                     compositores: "Manns / Salinas / Seves",
                     arreglo: "Joaquín Martínez Dávila",
@@ -142,16 +145,16 @@ window.ACRUX_DATA = {
                 },
                 {
                     activo: true,
-                    orden: "6",
+                    orden: "7",
                     titulo: "PRAYER",
                     compositor: "Henry Newmann",
                     arreglo: "René Clausen",
                     anio: "2009",
-                    nota: "Esta obra toma como base un fragmento de Radiating Christ, oración escrita por John Henry Newman en el siglo XIX. Difundida posteriormente por la Madre Teresa de Calcuta dentro de la espiritualidad de su congregación, la oración expresa el deseo de que la propia vida refleje el amor, la bondad y la luz de Dios hacia los demás. La música realza su carácter íntimo y profundamente meditativo."
+                    nota: "La obra toma como base un fragmento de una oración escrita por el cardenal John Henry Newman en el siglo XIX. Difundida posteriormente por la Madre Teresa de Calcuta dentro de la espiritualidad de su congregación, esta oración expresa el deseo de que la propia vida refleje el amor, la bondad y la luz de Dios hacia los demás. La música realza su carácter íntimo y profundamente meditativo."
                 },
                 {
                     activo: true,
-                    orden: "8",
+                    orden: "10",
                     titulo: "LIGHT OF A CLEAR BLUE MORNING",
                     compositor: "Dolly Parton",
                     arreglo: "Craig Hella Johnson",
@@ -164,7 +167,7 @@ window.ACRUX_DATA = {
                     titulo: "AVE MARIS STELLA",
                     compositor: "Piotr Janczak",
                     anio: "2011",
-                    nota: "Musicalización coral del antiguo himno latino del mismo nombre, uno de los cantos marianos más importantes de la tradición cristiana. El Ave Maris Stella (Salve, estrella del mar) es un himno compuesto aproximadamente entre los siglos VIII y IX. Durante siglos formó parte de la liturgia de las Vísperas de las fiestas de la Virgen María, especialmente en la tradición católica."
+                    nota: "Ave Maris Stella (Salve, estrella del mar) es un himno compuesto aproximadamente entre los siglos VIII y IX. Su letra es un canto de alabanza a la Virgen María, pidiendo su protección y guía. La música de Piotr Janczak combina solemnidad y lirismo, creando una experiencia espiritual y contemplativa. "
                 },
                 {
                     activo: true,
@@ -172,7 +175,7 @@ window.ACRUX_DATA = {
                     titulo: "A LITTLE WHILE",
                     compositor: "Ily Mathew Maniano",
                     anio: "2020",
-                    nota: "Por un breve tiempo, cuando yo me haya ido, mi vida vivirá en la música después de mí, como espuma hilada que se eleva y se arrastra tras la ola perdida en el mar embravecido. Por un breve tiempo, estas noches y días arderán en canciones con la brillante fragilidad de la espuma, viviendo en la luz antes de volver a la nada que es su hogar."
+                    nota: "La traducción del texto dice: \"Por un breve tiempo, cuando yo me haya ido, mi vida vivirá en la música después de mí, como espuma hilada que se eleva y se arrastra tras la ola perdida en el mar embravecido. Por un breve tiempo, estas noches y días arderán en canciones con la brillante fragilidad de la espuma, viviendo en la luz antes de volver a la nada que es su hogar.\"\nLa música es un puente entre lo efímero y lo eterno, un recordatorio de que incluso en la ausencia, la belleza persiste y nos conecta con lo que somos y lo que dejamos atrás."
                 }
             ]
         }
@@ -248,6 +251,7 @@ window.ACRUX_DATA = {
         "images/galeria/coro21.jpeg",
         "images/galeria/coro22.jpeg",
         "images/galeria/coro23.jpeg",
+        "images/galeria/coro23.1.jpeg",
         // GALERIA_FIN
     ]
 };

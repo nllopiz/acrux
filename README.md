@@ -37,7 +37,7 @@ Web Acrux/
 │   └── app.js              # Lógica de render, carrusel y toggle
 ├── images/
 │   ├── Estrella1.jpg       # Fondo del hero
-│   ├── galeria/            # 25 fotos del carrusel
+│   ├── galeria/            # 26 fotos del carrusel
 │   └── conciertos/         # 7 pósters
 ├── scripts/
 │   ├── actualizar-galeria.js
@@ -91,9 +91,9 @@ node scripts/actualizar-galeria.js
 
 La versión actual y la archivada se verificaron con Chrome/CDP en 320, 390, 768 y 1440 px:
 
-- 25 imágenes en el carrusel.
+- 26 imágenes en el carrusel.
 - 36 integrantes en 4 cuerdas.
-- Toggle del programa con 10 obras activas (18 en datos, 8 con `activo: false`).
+- Toggle del programa con 12 obras activas (18 en datos, 6 con `activo: false`).
 - Navegación, flechas del carrusel y autoplay operativos.
 - Sin overflow horizontal.
 - Sin imágenes rotas; el póster nuevo carga correctamente.
