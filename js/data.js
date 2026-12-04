@@ -251,7 +251,7 @@ window.ACRUX_DATA = {
         "images/galeria/coro21.jpeg",
         "images/galeria/coro22.jpeg",
         "images/galeria/coro23.jpeg",
-        "images/galeria/coro23.1.jpeg",
+        "images/galeria/coro24.jpeg",
         // GALERIA_FIN
     ]
 };
