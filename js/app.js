@@ -140,14 +140,12 @@
         const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         let indice = 0;
-        let ancho = 0;
         let intervalo = null;
         let hover = false;
         let foco = false;
 
-        const medir = () => imagenes[0].clientWidth;
         const mover = () => {
-            slide.style.transform = `translateX(${-ancho * indice}px)`;
+            slide.style.transform = `translateX(-${indice * 100}%)`;
         };
 
         const irA = (nuevoIndice) => {
@@ -232,15 +230,7 @@
             reiniciar();
         }, { passive: true });
 
-        const actualizarMedidas = () => {
-            ancho = medir();
-            mover();
-        };
-
-        window.addEventListener('resize', actualizarMedidas);
-        window.addEventListener('load', actualizarMedidas);
-
-        actualizarMedidas();
+        mover();
         iniciar();
     }
 
